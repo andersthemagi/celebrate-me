@@ -273,7 +273,7 @@
   .card.hide-sash .c-sash { display: none; }
 
   /* Story: phones cover the top and bottom of a story, so the padding there is deep. */
-  .card.f-story { aspect-ratio: 9 / 16; padding: 16cqw 6cqw 14cqw 4cqw; --sw: 24cqw; --p: 18.5cqw; }
+  .card.f-story { aspect-ratio: 9 / 16; padding: 23cqw 6cqw 14cqw 4cqw; --sw: 24cqw; --p: 18.5cqw; }
   .card.f-story .c-main { gap: 5cqw; }
   .card.f-story .c-tag { font-size: 4cqw; }
   .card.f-story .c-banner { font-size: 6cqw; padding: 3cqw 4.4cqw; }
@@ -285,18 +285,18 @@
   .card.f-square .c-banner { font-size: 3.8cqw; padding: 1.7cqw 3.2cqw; }
   .card.f-square .c-fact, .card.f-square .c-thanks { font-size: 2.6cqw; }
   .card.f-square .c-foot { font-size: 2.1cqw; padding-top: 1.5cqw; }
-  .card.f-wide { aspect-ratio: 1200 / 675; --sw: 13cqw; --p: 9.6cqw; padding: 3.4cqw 4cqw 3cqw 3cqw; gap: 3cqw; }
+  .card.f-wide { aspect-ratio: 1200 / 675; --sw: 16cqw; --p: 12cqw; padding: 3.4cqw 4cqw 3cqw 3cqw; gap: 3cqw; }
   .card.f-wide::before { left: 3cqw; }
   .card.f-wide .c-sash { gap: calc(var(--p) * .12); }
   .card.f-wide .c-main { display: grid; text-align: left; align-items: center; justify-items: start; column-gap: 4cqw; row-gap: 1.3cqw;
-    grid-template-columns: 38cqw minmax(0, 1fr); grid-template-rows: auto 1fr auto auto auto 1fr auto;
+    grid-template-columns: 33cqw minmax(0, 1fr); grid-template-rows: auto 1fr auto auto auto 1fr auto;
     grid-template-areas: "hero tag" "hero ." "hero banner" "hero fact" "hero thanks" "hero ." "hero foot"; }
   .card.f-wide .c-tag { grid-area: tag; font-size: 2cqw; padding: .9cqw 1.9cqw; }
   .card.f-wide .c-hero { grid-area: hero; justify-self: stretch; }
   .card.f-wide .c-banner { grid-area: banner; font-size: 3cqw; padding: 1.5cqw 2.4cqw; }
   .card.f-wide .c-fact { grid-area: fact; font-size: 1.9cqw; }
   .card.f-wide .c-thanks { grid-area: thanks; font-size: 1.9cqw; }
-  .card.f-wide .c-foot { grid-area: foot; font-size: 1.4cqw; padding-top: 1.2cqw; border-top-width: .25cqw; }
+  .card.f-wide .c-foot { grid-area: foot; font-size: 1.55cqw; padding-top: 1.2cqw; border-top-width: .25cqw; }
   .card.f-wide .c-logo { max-height: 5cqw; }
 
   /* Studio controls */
@@ -307,7 +307,8 @@
   .controls select, .controls input[type=text] { border: 2px solid var(--thread); border-radius: 8px; padding: 6px 10px; background: var(--paper); color: var(--paper-ink); max-width: 100%; }
   .controls input[type=text] { width: 100%; }
   .controls input[type=color] { width: 36px; height: 30px; border: 2px solid var(--thread); border-radius: 6px; padding: 0; background: none; }
-  .controls input[type=file] { max-width: 100%; }
+  .controls input[type=file] { max-width: 100%; font: inherit; color: var(--paper-ink); }
+  .controls input[type=file]::file-selector-button { font: inherit; font-weight: 700; margin-right: 10px; padding: 6px 14px; border: 2px solid var(--thread); border-radius: 999px; background: var(--paper); color: var(--paper-ink); cursor: pointer; }
   .pickers { width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px 12px; }
   .swatches { display: flex; gap: 12px; width: 100%; margin-bottom: 4px; }
   .swatch { width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer; box-shadow: 0 0 0 2px var(--thread); }
@@ -447,7 +448,7 @@
   Object.keys(d.icons || {}).forEach(function (k) { ICONS[k] = d.icons[k]; });
   var KIND_ICON = { work: "build", learning: "book", people: "people", life: "home" };
   var KIND_TONE = { work: "t-cobalt", learning: "t-kelly", people: "t-tomato", life: "t-marigold" };
-  var TONES = ["t-tomato", "t-kelly", "t-cobalt", "t-marigold"];
+  var TONES = ["t-tomato", "t-kelly", "t-marigold", "t-cobalt"];
   var NS = "http://www.w3.org/2000/svg", uid = 0;
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -465,7 +466,7 @@
     var id = "arc" + (++uid), b = el("div", "badge");
     b.appendChild(el("div", "badge-band"));
     var rim = document.createElementNS(NS, "svg"); rim.setAttribute("viewBox", "0 0 200 200"); rim.setAttribute("class", "badge-rim"); rim.setAttribute("aria-hidden", "true");
-    var stars = [58, 90, 122].map(function (deg) { var a = deg * Math.PI / 180; return star(100 + 86.5 * Math.cos(a), 100 + 86.5 * Math.sin(a), 5.2); }).join("");
+    var stars = [72, 90, 108].map(function (deg) { var a = deg * Math.PI / 180; return star(100 + 86.5 * Math.cos(a), 100 + 86.5 * Math.sin(a), 5.2); }).join("");
     rim.innerHTML = '<defs><path id="' + id + '" d="M 20.5 100 A 79.5 79.5 0 0 1 179.5 100"/></defs><text><textPath href="#' + id + '" startOffset="50%" text-anchor="middle"></textPath></text>' + stars;
     b.appendChild(rim);
     var scene = el("div", "badge-scene"); scene.appendChild(el("div", "badge-ground")); var slot = el("div"); slot.style.display = "contents"; scene.appendChild(slot); b.appendChild(scene);
@@ -526,7 +527,7 @@
   ban.style.margin = "0 22px";
   tails.appendChild(ban); award.appendChild(tails);
   award.appendChild(el("p", "award-for", d.award.for));
-  award.appendChild(el("p", "award-meta", L.awarded + " " + fmtDate(d.award.date) + " · " + d.period));
+  award.appendChild(el("p", "award-meta", L.awarded + " " + fmtDate(d.award.date)));
   sash.appendChild(award);
 
   if (d.numbers && d.numbers.length) {
@@ -643,7 +644,7 @@
       if (also[k]) { var m1 = el("span", "mini"); m1.title = also[k].name; m1.appendChild(icon(also[k].icon)); ss.appendChild(m1); }
     }
     // Patches shrink together when the sash would not hold them all.
-    var SASH = { portrait: [15.5, 111], square: [13, 88], story: [18.5, 144], wide: [9.6, 46] };
+    var SASH = { portrait: [15.5, 111], square: [13, 88], story: [18.5, 137], wide: [12, 46] };
     function fitSash() {
       var ns = st.show.stats ? stats.length : 0, nm = st.show.also ? also.length : 0, ph = st.photo ? 1 : 0, f = SASH[st.format] || SASH.portrait;
       var m = ns ? .62 : .9, p;

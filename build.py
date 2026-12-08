@@ -33,7 +33,7 @@ SENSITIVE = re.compile(
 # Comparing the user with other people is refused on the card.
 RANKING = re.compile(
     r"\btop \d+ ?(%|percent)|\bpercentile\b|\b(beat|ahead of|better than|more than|outperform\w*|outranked?)\b[^.]{0,20}\d+ ?(%|percent)|"
-    r"\bbetter than \d+|\bahead of (most|everyone)|\b(mejor|m[aá]s) que el \d+", re.I)
+    r"\bbetter than \d+|\bahead of (most|everyone)|\b(mejor|m[aá]s) que el \d+|\b(few|hardly any|almost no) ?(people|others|one)\b|\bpoc[ao]s (personas|lo)\b", re.I)
 
 
 def real_date(text):
@@ -146,6 +146,8 @@ def check(d, types, icon_keys):
         for i, n in enumerate(items, 1):
             if str(n.get("value", "")).strip() in ("1", "one", "uno", "una"):
                 warn.append(f"{where}[{i}]: a count of one is not a number. Drop it, or put the thing itself as the value (\"Berlin\", label \"moved to\")")
+            if re.search(r"\b(wins?|entries|items|things|logros|cosas) (logged|counted|recorded|found|registrad[oa]s)\b", str(n.get("label", "")), re.I):
+                warn.append(f"{where}[{i}]: '{n.get('label')}' counts records, not something done. Name the thing done instead")
     for name, most in (("numbers", 4), ("patterns", 3), ("readings", 3)):
         if len(d.get(name) or []) > most:
             err.append(f"{name}: at most {most}")
