@@ -9,7 +9,7 @@
 Needs Python 3.8 or later and nothing else. The data format is described in
 the comment above the JSON block in award.html.
 """
-import argparse, datetime, json, pathlib, re, sys, webbrowser
+import argparse, base64, datetime, json, pathlib, re, sys, webbrowser
 
 HERE = pathlib.Path(__file__).resolve().parent
 SPANS = {  # span: (most wins, lead on the page, lead on the card)
@@ -34,6 +34,24 @@ SENSITIVE = re.compile(
 RANKING = re.compile(
     r"\btop \d+ ?(%|percent)|\bpercentile\b|\b(beat|ahead of|better than|more than|outperform\w*|outranked?)\b[^.]{0,20}\d+ ?(%|percent)|"
     r"\bbetter than \d+|\bahead of (most|everyone)|\b(mejor|m[aá]s) que el \d+|\b(few|hardly any|almost no) ?(people|others|one)\b|\bpoc[ao]s (personas|lo)\b", re.I)
+
+
+def embed_photo(sh, base):
+    """Turn share.photo, a path to an image, into data the page can carry. Returns an error or None."""
+    src = sh.get("photo")
+    if not src or src.startswith("data:image/"):
+        return None
+    kinds = {".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png", ".webp": "webp"}
+    path = pathlib.Path(src).expanduser()
+    path = path if path.is_absolute() else base / path
+    if path.suffix.lower() not in kinds:
+        return f"share.photo: '{src}' must be a .jpg, .png or .webp file"
+    if not path.is_file():
+        return f"share.photo: no file at {path}"
+    if path.stat().st_size > 3_000_000:
+        return f"share.photo: {path.name} is over 3 MB; use a smaller copy"
+    sh["photo"] = f"data:image/{kinds[path.suffix.lower()]};base64," + base64.b64encode(path.read_bytes()).decode()
+    return None
 
 
 def real_date(text):
@@ -67,7 +85,7 @@ def shape(d):
     if isinstance(sh, dict):
         if sh.get("stats") is not None and (not isinstance(sh["stats"], list) or not all(isinstance(x, dict) for x in sh["stats"])):
             err.append("share.stats: must be a list of { \"value\": ..., \"label\": ... }")
-        for k in ("tag", "title", "quote", "fact", "thanks", "footer", "alt", "lead"):
+        for k in ("tag", "title", "quote", "photo", "fact", "thanks", "footer", "alt", "lead"):
             if sh.get(k) is not None and not isinstance(sh[k], str):
                 err.append(f"share.{k}: must be text in quotes (use \"\" for none)")
     return err
@@ -300,6 +318,10 @@ def main():
 
     err = shape(d)
     warn = []
+    if not err and d.get("share"):
+        bad = embed_photo(d["share"], pathlib.Path(a.data).resolve().parent)
+        if bad:
+            err.append(bad)
     if not err:
         err, warn = check(d, types, icon_keys)
     for w in warn:

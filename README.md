@@ -2,7 +2,7 @@
 
 Ask your AI agent what you got done, and get a merit badge for it.
 
-<img src="docs/card.png" alt="Example share card. A large quote reads: A year ago I couldn't run to the bakery. Below it, Moved to Berlin and ran a half marathon, with thanks to Mira and the Tuesday run club. A sash on the left carries The Climber badge and three patches." width="360">
+<img src="docs/card.png" alt="Example share card. Sam's 2026, The Climber. A large quote reads: A year ago I couldn't run to the bakery. Below it: Moved to Berlin and ran a half marathon; 21 km run in one morning; Berlin, moved to; B1 German exam passed; with thanks to Mira and the Tuesday run club." width="360">
 
 *A made-up example. Yours is built from your own records.*
 
@@ -17,7 +17,8 @@ browser:
 - every win with its date and the record behind it
 - a sourced figure or two showing how common a win is
 - two questions for you to answer
-- a share card you can restyle (photo, colours, lettering, badge, logo) and
+- a share card that leads with your own words and your photo, which you can
+  restyle (size, colours, lettering, logo) and
   download for Instagram, LinkedIn, Bluesky or X
 
 ## Install

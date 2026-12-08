@@ -205,118 +205,93 @@
   .studio > * { min-width: 0; }
   @media (min-width: 900px) { .studio { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); align-items: start; } .card-wrap { position: sticky; top: 24px; } }
   .card-wrap { width: min(420px, 100%); container-type: inline-size; justify-self: center; border-radius: 10px; box-shadow: 0 0 0 3px var(--thread), var(--lift); }
+  /* The card is a poster: flat colour, one big line in the person's own words, a face, then the proof. */
   .card {
-    --k-ground: #cfe0ee; --k-fill: #f2b632; --k-band: #a93322; --k-alt: #27693f; --k-thread: #24324a; --k-sash: #dccb9c;
+    --k-ground: #cfe0ee; --k-fill: #f2b632; --k-band: #a93322; --k-alt: #27693f; --k-thread: #24324a; --k-sash: #fbf6ea;
     --k-text: #24324a; --k-fill-text: #24324a; --k-band-text: #fff; --k-alt-text: #fff; --k-sash-text: #24324a;
-    --sw: 21cqw; --p: 15.5cqw;
-    width: 100%; aspect-ratio: 4 / 5; padding: 5cqw 5cqw 4.4cqw 4cqw; display: flex; gap: 4cqw;
-    position: relative; overflow: hidden; isolation: isolate; border-radius: 10px; color: var(--k-text);
-    font-family: var(--k-body, Rubik), system-ui, sans-serif; font-weight: 500; text-rendering: geometricPrecision;
-    background-color: var(--k-ground);
-    background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.16) 0 .5cqw, transparent .5cqw 1.6cqw),
-                      repeating-linear-gradient(-45deg, rgba(0,0,0,.06) 0 .5cqw, transparent .5cqw 1.6cqw);
+    --av: 18cqw; --sf: 1;
+    width: 100%; aspect-ratio: 4 / 5; padding: 7cqw 7cqw 5.4cqw; display: flex; flex-direction: column; gap: 3.2cqw;
+    position: relative; overflow: hidden; isolation: isolate; border-radius: 10px; color: var(--k-text); background-color: var(--k-ground);
+    font-family: var(--k-body, Rubik), system-ui, sans-serif; font-weight: 500; text-rendering: geometricPrecision; text-align: left;
   }
-  .card::before { content: ""; position: absolute; z-index: -1; left: 4cqw; top: 0; bottom: 0; width: var(--sw); background-color: var(--k-sash);
-    --st: color-mix(in srgb, var(--k-sash-text) 62%, transparent);
-    background-image: repeating-linear-gradient(to bottom, var(--st) 0 1.5cqw, transparent 1.5cqw 2.5cqw),
-                      repeating-linear-gradient(to bottom, var(--st) 0 1.5cqw, transparent 1.5cqw 2.5cqw),
-                      repeating-linear-gradient(28deg, rgba(255,255,255,.14) 0 .5cqw, transparent .5cqw 1.7cqw);
-    background-size: .32cqw 100%, .32cqw 100%, auto; background-position: 1.3cqw 0, calc(100% - 1.3cqw) 0, 0 0; background-repeat: no-repeat, no-repeat, repeat;
-    box-shadow: 0 0 2.4cqw rgba(0,0,0,.18); }
+  /* One flat shape in the corner, kept clear of the text. */
+  .card::before { content: ""; position: absolute; z-index: -1; right: -17cqw; top: -17cqw; width: 46cqw; aspect-ratio: 1; border-radius: 50%; background-color: var(--k-fill); }
   .card.hide-sash::before { display: none; }
   .card [contenteditable]:hover { outline: 1px dashed currentColor; outline-offset: 2px; }
-  .k-satin { background-image: repeating-linear-gradient(62deg, rgba(255,255,255,.14) 0 .4cqw, rgba(255,255,255,0) .4cqw 1.1cqw); }
-  .c-sash { width: var(--sw); flex: none; display: flex; flex-direction: column; align-items: center; gap: calc(var(--p) * .2); padding: 1cqw 0; }
-  .c-photo { width: calc(var(--p) * 1.08); aspect-ratio: 1; border-radius: 50%; object-fit: cover; display: block; transform: rotate(-3deg);
-    box-shadow: 0 0 0 calc(var(--p) * .05) var(--k-fill), 0 0 0 calc(var(--p) * .09) var(--k-thread), 0 1cqw 2cqw rgba(0,0,0,.3); margin-bottom: calc(var(--p) * .06); }
-  .c-stat { width: var(--p); flex: none; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; padding: calc(var(--p) * .14); position: relative; text-align: center;
-    font-size: calc(var(--p) * .135); line-height: 1.1; box-shadow: 0 0 0 calc(var(--p) * .04) var(--k-thread), 0 1cqw 2cqw -.6cqw rgba(0,0,0,.35); }
-  .c-stat::before { content: ""; position: absolute; inset: calc(var(--p) * .065); border-radius: 50%; border: calc(var(--p) * .016) dashed currentColor; opacity: .6; }
-  .c-stat b { display: block; font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400; font-size: calc(var(--p) * .32); line-height: 1; }
-  .c-stat b { white-space: nowrap; } .c-stat b.mid { font-size: calc(var(--p) * .26); } .c-stat b.long { font-size: calc(var(--p) * .185); } .c-stat b.xlong { font-size: calc(var(--p) * .15); }
-  .c-stat:nth-child(odd) { transform: rotate(-4deg); } .c-stat:nth-child(even) { transform: rotate(3deg); }
-  /* Patches spread down the whole sash, so no stretch of it is left bare. */
-  .c-stats { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: calc(var(--p) * .1); }
-  .c-stats:empty { display: none; }
-  .c-stat.s1 { background-color: var(--k-band); color: var(--k-band-text); }
-  .c-stat.s2 { background-color: var(--k-alt); color: var(--k-alt-text); }
-  .c-stat.s3 { background-color: var(--k-fill); color: var(--k-fill-text); }
-  .c-stat.s4 { background-color: var(--k-thread); color: var(--k-ground); }
-  /* The smaller badges earned for other types sit between the patches, as on a real sash. */
-  .c-stats .mini { width: calc(var(--p) * var(--m, .62)); flex: none; background-color: var(--k-fill); --i-a: var(--k-band); --i-line: var(--k-thread);
-    box-shadow: 0 0 0 calc(var(--p) * .035) var(--k-thread), 0 1cqw 1.6cqw -.8cqw rgba(0,0,0,.35); }
-  .c-stats .mini:nth-child(4n + 2) { transform: rotate(6deg); } .c-stats .mini:nth-child(4n) { transform: rotate(-5deg); }
-  .c-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3.4cqw; text-align: center; }
-  .c-tag { padding: 1.3cqw 3cqw; border-radius: 1.2cqw; background-color: #fbf6ea; color: #24324a; font-weight: 700; font-size: 3.3cqw; transform: rotate(-2deg);
-    box-shadow: 0 0 0 .5cqw var(--k-thread), 0 1cqw 2cqw -.6cqw rgba(0,0,0,.3); text-align: left; }
-  /* The badge takes whatever room the text leaves, in every size. */
-  .c-hero { flex: 1 1 0; min-height: 0; align-self: stretch; container-type: size; display: grid; place-items: center; }
-  .card .badge { width: min(86cqw, 88cqh); text-align: center; --b-band: var(--k-band); --b-fill: var(--k-fill); --b-thread: var(--k-thread); --b-rim: var(--k-band-text); --b-display: var(--k-display, "Bowlby One");
-    filter: drop-shadow(0 1.6cqw 1.8cqw rgba(0,0,0,.28)); }
-  .c-banner { position: relative; padding: 2cqw 4cqw; border-radius: .8cqw; max-width: 100%;
-    background-color: var(--k-band); color: var(--k-band-text); font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400;
-    text-transform: uppercase; font-size: 4.6cqw; line-height: 1.1; box-shadow: 0 0 0 .6cqw var(--k-thread), 0 1.2cqw 2.4cqw -.8cqw rgba(0,0,0,.35); }
-  .c-banner::before { content: ""; position: absolute; inset: .9cqw; border-radius: .4cqw; border: .3cqw dashed var(--k-band-text); opacity: .6; }
-  /* Quote card: the person's own words lead, and the badge becomes a seal at the top of the sash. */
-  .c-quote, .c-seal, .c-face { display: none; }
-  .card.q .c-hero { display: none; }
-  .card.q .c-main { align-items: flex-start; text-align: left; }
-  .card.q .c-seal { display: block; width: calc(var(--p) * 1.3); flex: none; margin: calc(var(--p) * .04) 0 calc(var(--p) * .1); }
-  .card.q .c-seal .badge { width: 100%; filter: drop-shadow(0 .8cqw 1cqw rgba(0,0,0,.28)); }
-  .card.q.hide-type .c-seal { display: none; }
-  .card.q .c-face { display: block; flex: none; }
-  .card.q .c-face .c-photo { width: 24cqw; margin: 0; }
-  .card.q .c-quote { display: block; flex: 1 1 0; min-height: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center;
-    font-weight: 700; font-size: calc(var(--q, 6.4cqw) * var(--qm, 1)); line-height: 1.16; letter-spacing: -.01em; text-wrap: balance; }
-  .card.q .c-quote::before { content: "\201C"; display: block; font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400; font-size: 2.6em; line-height: .62; height: .42em; margin-top: .12em; color: var(--k-band); }
-  .card.q .c-banner { font-size: 3.2cqw; padding: 1.6cqw 3cqw; }
-  .card.q.f-story { --qm: 1.12; } .card.q.f-square { --qm: .84; } .card.q.f-wide { --qm: .72; }
-  .card.q.f-story .c-banner { font-size: 4.2cqw; } .card.q.f-square .c-banner { font-size: 2.8cqw; } .card.q.f-wide .c-banner { font-size: 2.2cqw; padding: 1.1cqw 2cqw; }
-  .card.q.f-wide .c-main { display: flex; align-items: flex-start; text-align: left; row-gap: 0; gap: 1.6cqw; }
-  .card.q.f-wide .c-foot { align-self: stretch; width: auto; }
-  .card.q.f-wide .c-face { position: absolute; right: 4cqw; top: 3.4cqw; } .card.q.f-wide .c-face .c-photo { width: 15cqw; }
-  .card.q.f-wide.has-photo:not(.hide-photo) .c-quote, .card.q.f-wide.has-photo:not(.hide-photo) .c-banner { margin-right: 18cqw; align-self: flex-start; }
-  .card.q.f-square .c-face .c-photo { width: 19cqw; }
+  .c-head { display: flex; align-items: center; gap: 3.4cqw; flex: none; padding-right: 22cqw; min-height: var(--av); }
+  .c-av { all: unset; box-sizing: border-box; flex: none; width: var(--av); aspect-ratio: 1; border-radius: 50%; overflow: hidden; cursor: pointer; display: grid; place-items: center;
+    background-color: var(--k-fill); --i-a: var(--k-band); --i-f: #fff; --i-line: var(--k-thread); box-shadow: 0 0 0 .8cqw var(--k-thread); }
+  .c-av:focus-visible { outline: .6cqw solid var(--k-band); outline-offset: 1.2cqw; }
+  .c-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .c-av .icon, .c-av svg { width: 62%; height: 62%; }
+  .card.has-photo .c-av > span { display: none; }
+  .card.hide-type:not(.has-photo) .c-av { display: none; }
+  .c-who { display: grid; gap: 1.5cqw; justify-items: start; min-width: 0; }
+  .c-tag { font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400; font-size: 5.2cqw; line-height: 1.05; }
+  .c-type { display: inline-flex; align-items: center; gap: 1.2cqw; padding: .9cqw 2.4cqw; border-radius: 99cqw; background-color: var(--k-alt); color: var(--k-alt-text);
+    font-size: 2.6cqw; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; line-height: 1.1; }
+  .c-type:empty { display: none; }
+  .c-quote, .c-big { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; text-wrap: balance; }
+  .c-quote { font-weight: 800; font-size: var(--q, 8cqw); line-height: 1.1; letter-spacing: -.015em; }
+  .c-quote::before { content: "\201C"; display: block; font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400; font-size: 2.4em; line-height: .62; height: .4em; margin-top: .16em; color: var(--k-band); }
+  .c-big { font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400; text-transform: uppercase; font-size: var(--q, 8cqw); line-height: 1.02; }
+  .card.q .c-big, .card:not(.q) .c-quote, .card:not(.q) .c-banner { display: none; }
+  .c-banner { align-self: flex-start; max-width: 100%; padding: 1.7cqw 3cqw; border-radius: 1cqw; background-color: var(--k-band); color: var(--k-band-text);
+    font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400; text-transform: uppercase; font-size: 3.5cqw; line-height: 1.12; text-wrap: balance; }
   .c-fact { font-size: 2.9cqw; line-height: 1.35; font-weight: 400; }
-  .c-thanks { font-size: 3cqw; line-height: 1.3; font-weight: 700; text-wrap: balance; }
+  /* Numbers: big numerals in a row, the label small underneath. */
+  .c-stats { display: flex; flex: none; }
+  .c-stats:empty { display: none; }
+  .c-stat { flex: 1 1 0; min-width: 0; padding: 0 2.6cqw; border-left: .4cqw solid color-mix(in srgb, var(--k-text) 28%, transparent); display: grid; gap: .8cqw; align-content: start; font-size: 2.5cqw; line-height: 1.2; }
+  .c-stat:first-child { padding-left: 0; border-left: 0; }
+  .c-stat b { font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400; font-size: calc(7.6cqw * var(--sf)); line-height: 1; white-space: nowrap; }
+  .c-stat b.mid { font-size: calc(6.4cqw * var(--sf)); } .c-stat b.long { font-size: calc(5.2cqw * var(--sf)); } .c-stat b.xlong { font-size: calc(4cqw * var(--sf)); }
+  .c-thanks { font-size: 3.2cqw; line-height: 1.3; font-weight: 700; text-wrap: balance; }
   .c-thanks:empty, .c-fact:empty { display: none; }
-  .c-foot { width: 100%; display: flex; justify-content: space-between; align-items: end; gap: 3cqw; font-size: 2.2cqw; text-align: left; line-height: 1.3;
-    padding-top: 2cqw; border-top: .35cqw dashed color-mix(in srgb, var(--k-text) 45%, transparent); }
+  .c-chips { display: flex; flex-wrap: wrap; gap: 1.4cqw; flex: none; }
+  .c-chips:empty { display: none; }
+  .c-chip { display: inline-flex; align-items: center; gap: 1.1cqw; padding: .6cqw 2.2cqw .6cqw .7cqw; border-radius: 99cqw; background-color: var(--k-sash); color: var(--k-sash-text);
+    font-size: 2.4cqw; font-weight: 700; line-height: 1; --i-a: var(--k-band); --i-f: #fff; --i-line: var(--k-thread); }
+  .c-chip .icon, .c-chip svg { width: 3.6cqw; height: 3.6cqw; flex: none; }
+  .c-foot { display: flex; justify-content: space-between; align-items: end; gap: 3cqw; font-size: 2.1cqw; line-height: 1.3; flex: none;
+    padding-top: 2cqw; border-top: .35cqw solid color-mix(in srgb, var(--k-text) 28%, transparent); }
   .c-foot-l { display: grid; gap: .5cqw; }
   .c-repo { font-weight: 700; white-space: nowrap; }
   .c-logo { max-height: 8cqw; max-width: 22cqw; object-fit: contain; }
-  .card.hide-type .badge-ribbon { display: none; }
-  .card.hide-type .badge-scene svg { left: 19%; top: 17%; width: 62%; }
-  .card.hide-type .badge-rim text { display: none; }
-  .card.hide-title .c-banner, .card.hide-stats .c-stat, .card.hide-fact .c-fact, .card.hide-thanks .c-thanks,
-  .card.hide-foot .c-foot-text, .card.hide-credit .c-repo, .card.q.hide-photo .c-face, .card.hide-also .c-stats .mini, .card.hide-tag .c-tag, .card.hide-photo .c-photo { display: none; }
-  .card.hide-sash .c-sash { display: none; }
+  .card.hide-title .c-banner, .card.hide-title .c-big, .card.hide-stats .c-stats, .card.hide-fact .c-fact, .card.hide-thanks .c-thanks, .card.hide-type .c-type,
+  .card.hide-foot .c-foot-text, .card.hide-credit .c-repo, .card.hide-also .c-chips, .card.hide-tag .c-tag { display: none; }
 
   /* Story: phones cover the top and bottom of a story, so the padding there is deep. */
-  .card.f-story { aspect-ratio: 9 / 16; padding: 23cqw 6cqw 14cqw 4cqw; --sw: 24cqw; --p: 18.5cqw; }
-  .card.f-story .c-main { gap: 5cqw; }
-  .card.f-story .c-tag { font-size: 4cqw; }
-  .card.f-story .c-banner { font-size: 6cqw; padding: 3cqw 4.4cqw; }
-  .card.f-story .c-fact, .card.f-story .c-thanks { font-size: 3.6cqw; }
-  .card.f-story .c-foot { font-size: 2.2cqw; }
-  .card.f-square { aspect-ratio: 1; --sw: 18cqw; --p: 13cqw; padding: 4.6cqw 5cqw 4cqw 4cqw; }
-  .card.f-square .c-main { gap: 2.4cqw; }
-  .card.f-square .c-tag { font-size: 2.8cqw; }
-  .card.f-square .c-banner { font-size: 3.8cqw; padding: 1.7cqw 3.2cqw; }
-  .card.f-square .c-fact, .card.f-square .c-thanks { font-size: 2.6cqw; }
-  .card.f-square .c-foot { font-size: 2.1cqw; padding-top: 1.5cqw; }
-  .card.f-wide { aspect-ratio: 1200 / 675; --sw: 16cqw; --p: 12cqw; padding: 3.4cqw 4cqw 3cqw 3cqw; gap: 3cqw; }
-  .card.f-wide::before { left: 3cqw; }
-  .card.f-wide .c-sash { gap: calc(var(--p) * .12); }
-  .card.f-wide .c-main { display: grid; text-align: left; align-items: center; justify-items: start; column-gap: 4cqw; row-gap: 1.3cqw;
-    grid-template-columns: 33cqw minmax(0, 1fr); grid-template-rows: auto 1fr auto auto auto 1fr auto;
-    grid-template-areas: "hero tag" "hero ." "hero banner" "hero fact" "hero thanks" "hero ." "hero foot"; }
-  .card.f-wide .c-tag { grid-area: tag; font-size: 2cqw; padding: .9cqw 1.9cqw; }
-  .card.f-wide .c-hero { grid-area: hero; justify-self: stretch; }
-  .card.f-wide .c-banner { grid-area: banner; font-size: 3cqw; padding: 1.5cqw 2.4cqw; }
-  .card.f-wide .c-fact { grid-area: fact; font-size: 1.9cqw; }
-  .card.f-wide .c-thanks { grid-area: thanks; font-size: 1.9cqw; }
-  .card.f-wide .c-foot { grid-area: foot; font-size: 1.55cqw; padding-top: 1.2cqw; border-top-width: .25cqw; }
+  .card.f-story { aspect-ratio: 9 / 16; padding: 25cqw 8cqw 15cqw; gap: 4.6cqw; --av: 24cqw; }
+  .card.f-story::before { top: -10cqw; }
+  .card.f-story .c-tag { font-size: 6.2cqw; } .card.f-story .c-type { font-size: 3.1cqw; }
+  .card.f-story .c-banner { font-size: 4.4cqw; padding: 2.2cqw 3.6cqw; }
+  .card.f-story .c-fact, .card.f-story .c-thanks { font-size: 3.9cqw; }
+  .card.f-story .c-stat { font-size: 3cqw; } .card.f-story .c-chip { font-size: 2.9cqw; } .card.f-story .c-chip .icon, .card.f-story .c-chip svg { width: 4.2cqw; height: 4.2cqw; }
+  .card.f-story .c-foot { font-size: 2.5cqw; }
+  .card.f-square { aspect-ratio: 1; padding: 6cqw 6.4cqw 4.6cqw; gap: 2.4cqw; --av: 15cqw; --sf: .86; }
+  .card.f-square .c-tag { font-size: 4.4cqw; } .card.f-square .c-type { font-size: 2.3cqw; }
+  .card.f-square .c-banner { font-size: 3cqw; padding: 1.4cqw 2.6cqw; }
+  .card.f-square .c-fact, .card.f-square .c-thanks { font-size: 2.7cqw; }
+  .card.f-square .c-stat { font-size: 2.2cqw; } .card.f-square .c-chip { font-size: 2.1cqw; }
+  .card.f-square .c-foot { font-size: 1.9cqw; padding-top: 1.5cqw; }
+  /* Wide: a colour panel on the left holds the face, the name and the badges; the words run on the right. */
+  .card.f-wide { aspect-ratio: 1200 / 675; padding: 3.6cqw 4.4cqw 3cqw 3.4cqw; display: grid; column-gap: 7cqw; row-gap: 1.5cqw; --av: 17cqw; --sf: .6;
+    grid-template-columns: 21cqw minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto auto auto auto;
+    grid-template-areas: "head quote" "head banner" "head fact" "head stats" "chips thanks" "chips foot"; }
+  .card.f-wide::before { right: auto; left: 0; top: 0; bottom: 0; width: 28cqw; aspect-ratio: auto; border-radius: 0; }
+  .card.f-wide:not(.hide-sash) .c-head { color: var(--k-fill-text); }
+  .card.f-wide:not(.hide-sash) .c-av { background-color: var(--k-ground); }
+  .card.f-wide .c-head { grid-area: head; flex-direction: column; align-items: flex-start; justify-content: center; padding-right: 0; gap: 2cqw; }
+  .card.f-wide .c-quote, .card.f-wide .c-big { grid-area: quote; }
+  .card.f-wide .c-banner { grid-area: banner; font-size: 2.1cqw; padding: 1.1cqw 2cqw; justify-self: start; }
+  .card.f-wide .c-fact { grid-area: fact; font-size: 1.8cqw; }
+  .card.f-wide .c-stats { grid-area: stats; } .card.f-wide .c-stat { font-size: 1.6cqw; padding: 0 1.8cqw; }
+  .card.f-wide .c-thanks { grid-area: thanks; font-size: 2cqw; }
+  .card.f-wide .c-chips { grid-area: chips; align-self: end; align-content: end; gap: .8cqw; } .card.f-wide .c-chip { font-size: 1.5cqw; padding: .4cqw 1.3cqw .4cqw .5cqw; }
+  .card.f-wide .c-chip .icon, .card.f-wide .c-chip svg { width: 2.3cqw; height: 2.3cqw; }
+  .card.f-wide .c-tag { font-size: 3.2cqw; } .card.f-wide .c-type { font-size: 1.5cqw; padding: .6cqw 1.5cqw; }
+  .card.f-wide .c-foot { grid-area: foot; font-size: 1.55cqw; padding-top: 1.1cqw; border-top-width: .25cqw; }
   .card.f-wide .c-logo { max-height: 5cqw; }
 
   /* Studio controls */
@@ -422,10 +397,10 @@
     readings: "What it might say about you", readingsNote: "A reading, not a verdict. Keep what fits.",
     took: "What it took", says: "What it might say",
     questions: "Two questions for you", also: "Also earned", credit: "Presented by Andrés of Red Mage", makeYours: "Make yours: github.com/{repo}", shareH: "Your card",
-    shareIntro: "Optional. Add your photo, change the format, colours, badge and lettering, or click any text on the card to edit it. Nothing is posted for you.",
-    format: "Format", style: "Colours", font: "Lettering", icon: "Badge", lead: "Badge top line", show: "Show", photo: "Your photo", logo: "Your logo", remove: "Remove",
-    cBg: "Background", cFill: "Badge", cBand: "Band", cAlt: "Second patch", cThread: "Thread", cSash: "Sash",
-    sTag: "Name tag", sType: "Type", sTitle: "Banner", sStats: "Numbers", sFact: "Fact", sThanks: "Thanks", sSash: "Sash", sFoot: "Footer", sCredit: "Link", sAlso: "Other badges", sQuote: "Quote",
+    shareIntro: "Optional. Add your photo, change the format, colours, icon and lettering, or click any text on the card to edit it. Nothing is posted for you.",
+    format: "Format", style: "Colours", font: "Lettering", icon: "Icon", lead: "Badge top line", show: "Show", photo: "Your photo", logo: "Your logo", remove: "Remove",
+    cBg: "Background", cFill: "Shape", cBand: "Banner", cAlt: "Type label", cThread: "Ink", cSash: "Tags",
+    sTag: "Name tag", sType: "Type", sTitle: "Banner", sStats: "Numbers", sFact: "Fact", sThanks: "Thanks", sSash: "Corner shape", sFoot: "Footer", sCredit: "Link", sAlso: "Other badges", sQuote: "Quote",
     download: "Download image", working: "Making the image…", reset: "Reset", contrastOk: "Lowest text contrast {r}:1, readable.",
     contrastBad: "Lowest text contrast {r}:1. Below 4.5:1 is hard to read; pick darker or lighter colours.",
     footAi: "An AI made this page. Every win above comes from your own records or from what you said, and each figure links to its source.",
@@ -632,16 +607,16 @@
     var FORMATS = { portrait: ["4:5 · Instagram, LinkedIn, Bluesky", 1080, 1350, ""], square: ["1:1 · any feed", 1080, 1080, "f-square"],
                     story: ["9:16 · Stories", 1080, 1920, "f-story"], wide: ["16:9 · X", 1200, 675, "f-wide"] };
     // ground, badge, band, second patch, thread, sash
-    var PRESETS = { chambray: ["#cfe0ee", "#f2b632", "#a93322", "#27693f", "#24324a", "#dccb9c"],
-                    denim: ["#1f2d4a", "#f2b632", "#a93322", "#2a54b0", "#0d1424", "#dccb9c"],
-                    scout: ["#e9dfc6", "#f2b632", "#a93322", "#2a54b0", "#2b2a1f", "#27693f"],
+    var PRESETS = { chambray: ["#cfe0ee", "#f2b632", "#a93322", "#27693f", "#24324a", "#fbf6ea"],
+                    denim: ["#1f2d4a", "#f2b632", "#a93322", "#2a54b0", "#0d1424", "#fbf6ea"],
+                    scout: ["#e9dfc6", "#f2b632", "#a93322", "#2a54b0", "#2b2a1f", "#fbf6ea"],
                     blush: ["#f7d9d2", "#f2b632", "#2a54b0", "#27693f", "#24324a", "#fbf6ea"] };
     var FONTS = { varsity: ["Varsity", "Bowlby One", "Rubik"], slab: ["Slab", "Alfa Slab One", "Rubik"], friendly: ["Friendly", "Lilita One", "Rubik"],
                   serif: ["Serif", "DM Serif Display", "Rubik"], round: ["Rounded", "Rubik", "Rubik"] };
     var DEFAULT = { format: "portrait", preset: "chambray", colors: PRESETS.chambray.slice(), font: "varsity", custom: "", photo: "",
                     icon: sh.icon || (d.type && d.type.icon) || "star", lead: sh.lead || L.cardLead,
                     show: { quote: !!sh.quote, tag: !!(sh.tag || sh.kicker), type: !!sh.type, title: !!sh.title, stats: !!(sh.stats && sh.stats.length), fact: !!sh.fact, thanks: !!sh.thanks, also: !!(sh.also && sh.also.length), sash: true, foot: true, credit: true } };
-    var KEY = "celebrate-card-v4";
+    var KEY = "celebrate-card-v5";
     var st;
     try { st = JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { st = null; }
     st = Object.assign({}, DEFAULT, st || {}); st.show = Object.assign({}, DEFAULT.show, st.show || {});
@@ -656,55 +631,39 @@
     var card = el("div", "card");
     function editable(n) { n.contentEditable = "true"; n.spellcheck = false; return n; }
 
-    var sashC = el("div", "c-sash"), photo = null;
-    var seal = badge(st.lead, sh.type || "", st.icon), sealC = el("div", "c-seal"), faceC = el("div", "c-face");
-    sealC.appendChild(seal); sashC.appendChild(sealC);
+    var photo = null, stats = (sh.stats || []).slice(0, 4), also = (sh.also || []).slice(0, 4);
     function quoted() { return !!(sh.quote && st.show.quote); }
+    var head = el("div", "c-head"), av = el("button", "c-av"), avIcon = el("span");
+    av.type = "button"; av.title = L.photo; av.setAttribute("aria-label", L.photo); av.onclick = function () { pi.click(); };
+    av.appendChild(avIcon);
+    var who = el("div", "c-who");
+    who.appendChild(editable(el("div", "c-tag", sh.tag || sh.kicker || "")));
+    who.appendChild(editable(el("div", "c-type", sh.type || "")));
+    head.appendChild(av); head.appendChild(who); card.appendChild(head);
+    var qt = editable(el("div", "c-quote", sh.quote || "")), big = editable(el("div", "c-big", sh.title || ""));
+    // Start from a size that suits the length, then step down until the line fits its room.
+    function fitBig() {
+      var n = quoted() ? qt : big, len = n.textContent.length, wide = st.format === "wide";
+      var q = (len <= 45 ? 13 : len <= 75 ? 10.5 : len <= 110 ? 8.6 : len <= 150 ? 7.2 : 6.2) * (wide ? .6 : st.format === "square" ? .86 : st.format === "story" ? 1.15 : 1);
+      for (var i = 0; i < 26; i++, q *= .95) { card.style.setProperty("--q", q.toFixed(2) + "cqw"); if (n.scrollHeight <= n.clientHeight + 1 && n.scrollWidth <= n.clientWidth + 1) break; }
+    }
+    qt.addEventListener("input", fitBig); big.addEventListener("input", fitBig);
+    card.appendChild(qt); card.appendChild(big);
+    card.appendChild(editable(el("div", "c-banner", sh.title || "")));
+    card.appendChild(editable(el("div", "c-fact", sh.fact || "")));
     var ss = el("div", "c-stats");
-    var stats = (sh.stats || []).slice(0, 4), also = (sh.also || []).slice(0, 4);
-    for (var k = 0; k < Math.max(stats.length, also.length); k++) {
-      if (stats[k]) { var s1 = el("div", "c-stat k-satin s" + (k + 1)); s1.appendChild(editable(el("b", sizeOf(stats[k].value), stats[k].value))); s1.appendChild(editable(el("span", null, stats[k].label))); ss.appendChild(s1); }
-      if (also[k]) { var m1 = el("span", "mini"); m1.title = also[k].name; m1.appendChild(icon(also[k].icon)); ss.appendChild(m1); }
-    }
-    // Patches shrink together when the sash would not hold them all.
-    var SASH = { portrait: [15.5, 111], square: [13, 88], story: [18.5, 137], wide: [12, 46] };
-    function fitSash() {
-      var q = quoted(), ns = st.show.stats ? stats.length : 0, nm = st.show.also ? also.length : 0, f = SASH[st.format] || SASH.portrait;
-      var ph = q ? (st.show.type ? 1.15 : 0) : (st.photo ? 1 : 0);
-      if (photo) (q ? faceC : sashC).insertBefore(photo, (q ? faceC : sashC).firstChild);
-      card.classList.toggle("has-photo", !!photo);
-      var m = ns ? .62 : .9, p;
-      // Drop small badges before the patches get too small to read.
-      for (;; nm--) {
-        p = Math.min(f[0], f[1] / Math.max(ns + nm * m + ph * 1.2 + Math.max(0, ns + nm + (ph ? 1 : 0) - 1) * .16, 1));
-        if (p >= f[0] * .82 || !nm) break;
-      }
-      Array.prototype.forEach.call(ss.querySelectorAll(".mini"), function (n, i) { n.style.display = i < nm ? "" : "none"; });
-      card.style.setProperty("--p", p.toFixed(2) + "cqw"); card.style.setProperty("--m", m);
-    }
-    sashC.appendChild(ss); card.appendChild(sashC);
-    var mainC = el("div", "c-main");
-    mainC.appendChild(editable(el("div", "c-tag", sh.tag || sh.kicker || "")));
-    var heroC = el("div", "c-hero"), bdg = badge(st.lead, sh.type || "", st.icon);
-    editable(bdg.nameNode); bdg.nameNode.addEventListener("input", function () { bdg.fit(); });
-    heroC.appendChild(bdg); mainC.appendChild(heroC);
-    var qt = editable(el("div", "c-quote", sh.quote || ""));
-    // Start from a size that suits the length, then step down until the quote fits its room.
-    function fitQuote() {
-      var n = qt.textContent.length, q = n <= 45 ? 8.6 : n <= 75 ? 7.2 : n <= 110 ? 6.1 : n <= 150 ? 5.2 : 4.5;
-      for (var i = 0; i < 16; i++, q *= .94) { card.style.setProperty("--q", q.toFixed(2) + "cqw"); if (qt.scrollHeight <= qt.clientHeight + 1) break; }
-    }
-    qt.addEventListener("input", fitQuote);
-    mainC.appendChild(faceC); mainC.appendChild(qt);
-    mainC.appendChild(editable(el("div", "c-banner k-satin", sh.title || "")));
-    mainC.appendChild(editable(el("div", "c-fact", sh.fact || "")));
-    mainC.appendChild(editable(el("div", "c-thanks", sh.thanks || "")));
+    stats.forEach(function (n) { var c = el("div", "c-stat"); c.appendChild(editable(el("b", sizeOf(n.value), n.value))); c.appendChild(editable(el("span", null, n.label))); ss.appendChild(c); });
+    card.appendChild(ss);
+    card.appendChild(editable(el("div", "c-thanks", sh.thanks || "")));
+    var chips = el("div", "c-chips");
+    also.forEach(function (b) { var c = el("span", "c-chip"); c.appendChild(icon(b.icon)); c.appendChild(el("span", null, String(b.name).replace(/^The /, ""))); chips.appendChild(c); });
+    card.appendChild(chips);
     var foot = el("div", "c-foot"), footL = el("div", "c-foot-l");
     footL.appendChild(editable(el("span", "c-foot-text", sh.footer || "")));
     footL.appendChild(el("span", "c-repo", L.makeYours.replace("{repo}", REPO)));
     foot.appendChild(footL);
     var logo = null;
-    mainC.appendChild(foot); card.appendChild(mainC);
+    card.appendChild(foot);
     wrap.appendChild(card);
     studio.appendChild(wrap);
 
@@ -721,8 +680,8 @@
     function setPhoto(url) {
       st.photo = url || "";
       if (!url) { if (photo) { photo.remove(); photo = null; } pi.value = ""; }
-      else { if (!photo) { photo = el("img", "c-photo"); photo.alt = ""; sashC.insertBefore(photo, sashC.firstChild); } photo.src = url; }
-      prm.hidden = !url; fitSash(); fitQuote(); save();
+      else { if (!photo) { photo = el("img"); photo.alt = ""; av.appendChild(photo); } photo.src = url; }
+      card.classList.toggle("has-photo", !!url); prm.hidden = !url; save();
     }
     // Crop to a centred square and shrink, so the photo stays small enough to keep between visits.
     pi.onchange = function () {
@@ -731,11 +690,11 @@
       rd.onload = function () { var im = new Image(); im.onload = function () {
         var s = Math.min(im.width, im.height), cv = document.createElement("canvas"); cv.width = cv.height = 480;
         cv.getContext("2d").drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 480, 480);
-        setPhoto(cv.toDataURL("image/jpeg", .86));
+        st.noPhoto = false; setPhoto(cv.toDataURL("image/jpeg", .86));
       }; im.src = rd.result; };
       rd.readAsDataURL(file);
     };
-    var prm = smallBtn(L.remove, function () { setPhoto(""); });
+    var prm = smallBtn(L.remove, function () { st.noPhoto = true; setPhoto(""); });
     fPhoto.appendChild(pi); fPhoto.appendChild(prm);
 
     var fStyle = fs(L.style), sw = el("div", "swatches");
@@ -758,10 +717,6 @@
     Object.keys(ICONS).forEach(function (k) { var o = el("option", null, k); o.value = k; isel.appendChild(o); });
     isel.onchange = function () { st.icon = isel.value; apply(); };
     fIcon.appendChild(isel);
-
-    var fLead = fs(L.lead), ltxt = el("input"); ltxt.type = "text"; ltxt.maxLength = 30; ltxt.setAttribute("aria-label", L.lead);
-    ltxt.oninput = function () { st.lead = ltxt.value; bdg.setLead(st.lead); save(); };
-    fLead.appendChild(ltxt);
 
     var fFont = fs(L.font), fsel = el("select"); fsel.setAttribute("aria-label", L.font);
     Object.keys(FONTS).forEach(function (k) { var o = el("option", null, FONTS[k][0]); o.value = k; fsel.appendChild(o); });
@@ -799,28 +754,29 @@
     function worstOn(text, bg) { var b = rgb(bg), lit = b.map(function (v) { return v + (255 - v) * .14; }); return Math.min(ratio(rgb(text), b), ratio(rgb(text), lit)); }
 
     function apply() {
-      card.className = "card " + FORMATS[st.format][3] + (quoted() ? " q" : "");
+      card.className = "card " + FORMATS[st.format][3] + (quoted() ? " q" : "") + (st.photo ? " has-photo" : "");
+      card.style.setProperty("--sf", ({ wide: .6, square: .86 }[st.format] || 1) * (stats.length > 3 ? .8 : stats.length < 3 ? 1.15 : 1));
       Object.keys(st.show).forEach(function (k) { if (!st.show[k]) card.classList.add("hide-" + k); });
-      fitSash();
       var c = st.colors, th = c[4];
       var t = { ground: textOn(c[0], th), fill: textOn(c[1], th), band: textOn(c[2], th), alt: textOn(c[3], th), sash: textOn(c[5], th) };
       [["--k-ground", c[0]], ["--k-fill", c[1]], ["--k-band", c[2]], ["--k-alt", c[3]], ["--k-thread", th], ["--k-sash", c[5]],
        ["--k-text", t.ground], ["--k-fill-text", t.fill], ["--k-band-text", t.band], ["--k-alt-text", t.alt], ["--k-sash-text", t.sash]].forEach(function (p) { card.style.setProperty(p[0], p[1]); });
       var fnt = st.font === "custom" ? [0, st.custom || "Bowlby One", st.custom || "Rubik"] : FONTS[st.font] || FONTS.varsity;
       card.style.setProperty("--k-display", "'" + fnt[1] + "'"); card.style.setProperty("--k-body", "'" + fnt[2] + "'");
-      bdg.setIcon(st.icon); bdg.setLead(st.lead); seal.setIcon(st.icon); seal.setLead(st.lead);
+      avIcon.innerHTML = ""; avIcon.appendChild(icon(st.icon));
       pickers.forEach(function (p, i) { p.value = c[i]; });
-      sel.value = st.format; fsel.value = st.font; ftxt.value = st.custom; ftxt.hidden = st.font !== "custom"; isel.value = st.icon; ltxt.value = st.lead;
+      sel.value = st.format; fsel.value = st.font; ftxt.value = st.custom; ftxt.hidden = st.font !== "custom"; isel.value = st.icon;
       Array.prototype.forEach.call(sw.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.k === st.preset)); });
       var worst = Math.min(ratio(rgb(t.ground), rgb(c[0])), worstOn(t.fill, c[1]), worstOn(t.band, c[2]), worstOn(t.alt, c[3]));
       contrast.textContent = (worst >= 4.5 ? L.contrastOk : L.contrastBad).replace("{r}", (Math.floor(worst * 10) / 10).toFixed(1));
       contrast.className = "contrast" + (worst >= 4.5 ? "" : " bad");
-      bdg.fit(); seal.fit(); fitQuote();
+      fitBig();
       save();
     }
+    if (!st.photo && sh.photo && !st.noPhoto) st.photo = sh.photo;
     setPhoto(st.photo);
     apply();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { bdg.fit(); seal.fit(); fitQuote(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBig);
 
     function download() {
       if (!window.htmlToImage) { alert(L.noLib); return; }

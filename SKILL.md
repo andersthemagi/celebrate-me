@@ -92,7 +92,10 @@ in brackets point to `EVIDENCE.md`; you do not need to read it.
      their records or from what they said in this session. It leads the
      card, so pick the most specific one ("A year ago I couldn't run to
      the bakery"). Never write or tidy one for them. No such sentence, no
-     quote: the card then leads with the badge.
+     quote: the card then leads with the banner line.
+   - Photo: ask if they want their picture on it. If yes, put the file's
+     path in `share.photo` (.jpg, .png or .webp); the build copies it
+     into the page. They can also add or swap it on the page.
    - Thanks: only names the user approves. No names, no line [12].
    - No ranking against other people [9].
    - Written for a stranger: no tool names, ticket numbers or code names.
@@ -127,7 +130,7 @@ in brackets point to `EVIDENCE.md`; you do not need to read it.
   ],
   "patterns": [ { "text": "The pattern in one sentence.", "evidence": ["record", "record", "record"] } ],
   "readings": [ { "win": "The win in a few words", "took": "What it took.", "says": "What it might say." } ],
-  "share": { "quote": "Their own sentence, exactly.", "tag": "Sam's November", "title": "One public line",
+  "share": { "quote": "Their own sentence, exactly.", "photo": "", "tag": "Sam's November", "title": "One public line",
              "stats": [ { "value": "25", "label": "people taught" } ],
              "fact": "", "thanks": "With thanks to Ana and Leo", "alt": "Alt text under 250 characters." }
 }
