@@ -85,9 +85,14 @@ in brackets point to `EVIDENCE.md`; you do not need to read it.
    short answer or a skip. Do not answer for them, score them or suggest
    goals.
 11. **Offer the share card; make it only on a yes.** Write the public text
-   and show it first: a name tag ("Sam's 2026", or "My 2026"), one banner
-   line, up to 4 numbers, at most one context figure with its source in
-   brackets, and a thanks line.
+   and show it first: a quote, a name tag ("Sam's 2026", or "My 2026"),
+   one banner line, one or two numbers (4 at most), at most one context
+   figure with its source in brackets, and a thanks line.
+   - Quote: one sentence in the user's own words, copied exactly from
+     their records or from what they said in this session. It leads the
+     card, so pick the most specific one ("A year ago I couldn't run to
+     the bakery"). Never write or tidy one for them. No such sentence, no
+     quote: the card then leads with the badge.
    - Thanks: only names the user approves. No names, no line [12].
    - No ranking against other people [9].
    - Written for a stranger: no tool names, ticket numbers or code names.
@@ -122,7 +127,7 @@ in brackets point to `EVIDENCE.md`; you do not need to read it.
   ],
   "patterns": [ { "text": "The pattern in one sentence.", "evidence": ["record", "record", "record"] } ],
   "readings": [ { "win": "The win in a few words", "took": "What it took.", "says": "What it might say." } ],
-  "share": { "tag": "Sam's November", "title": "One public line",
+  "share": { "quote": "Their own sentence, exactly.", "tag": "Sam's November", "title": "One public line",
              "stats": [ { "value": "25", "label": "people taught" } ],
              "fact": "", "thanks": "With thanks to Ana and Leo", "alt": "Alt text under 250 characters." }
 }

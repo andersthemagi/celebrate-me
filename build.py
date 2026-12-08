@@ -67,7 +67,7 @@ def shape(d):
     if isinstance(sh, dict):
         if sh.get("stats") is not None and (not isinstance(sh["stats"], list) or not all(isinstance(x, dict) for x in sh["stats"])):
             err.append("share.stats: must be a list of { \"value\": ..., \"label\": ... }")
-        for k in ("tag", "title", "fact", "thanks", "footer", "alt", "lead"):
+        for k in ("tag", "title", "quote", "fact", "thanks", "footer", "alt", "lead"):
             if sh.get(k) is not None and not isinstance(sh[k], str):
                 err.append(f"share.{k}: must be text in quotes (use \"\" for none)")
     return err
@@ -176,6 +176,8 @@ def check(d, types, icon_keys):
             err.append("share.stats: at most 4")
         if re.match(r"\s*(\d|In \d{4}\b|En \d{4}\b)", sh.get("fact") or ""):
             warn.append("share.fact opens with the statistic: start with what the person did, then the figure")
+        if len(sh.get("quote") or "") > 160:
+            warn.append(f"share.quote: {len(sh['quote'])} characters; pick one sentence under 160 so it reads at feed size")
         if len(sh.get("alt") or "") > 250:
             err.append(f"share.alt: {len(sh['alt'])} characters; keep it under 250")
         public = " ".join(str(v) for v in share_lines(sh).values())
@@ -186,7 +188,7 @@ def check(d, types, icon_keys):
         if RANKING.search(public):
             err.append("share: no percentile or ranking against other people on the card")
 
-    if "Example only" in json.dumps(d) or "Exact sentence from the source" in json.dumps(d):
+    if "Example only" in json.dumps(d) or "Exact sentence from the source" in json.dumps(d) or "Their own sentence, exactly" in json.dumps(d):
         err.append("template example text is still in the data; replace or remove it")
     return err, warn
 
@@ -207,7 +209,7 @@ def pick_type(d, types):
 
 
 def share_lines(sh):
-    lines = {"Name tag": sh.get("tag", ""),
+    lines = {"Quote": sh.get("quote") or "", "Name tag": sh.get("tag", ""),
              "Badge": f"{sh.get('lead', '')} {sh['type']}".strip() if sh.get("type") else "",
              "Banner": sh.get("title", "")}
     for i, s in enumerate(sh.get("stats") or [], 1):

@@ -2,7 +2,7 @@
 
 Ask your AI agent what you got done, and get a merit badge for it.
 
-<img src="docs/card.png" alt="Example share card: a merit badge reading This year I was The Climber, with three patches on a sash and the line Moved to Berlin and ran a half marathon" width="360">
+<img src="docs/card.png" alt="Example share card. A large quote reads: A year ago I couldn't run to the bakery. Below it, Moved to Berlin and ran a half marathon, with thanks to Mira and the Tuesday run club. A sash on the left carries The Climber badge and three patches." width="360">
 
 *A made-up example. Yours is built from your own records.*
 
