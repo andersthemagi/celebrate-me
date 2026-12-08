@@ -77,9 +77,10 @@ def load_types():
     return json.loads((HERE / "types.json").read_text(encoding="utf-8"))
 
 
-def icons(template):
+def icons(template, types=()):
     block = re.search(r"var ICONS = \{(.*?)\n\s*\};", template, re.S)
-    return set(re.findall(r"^\s*(\w+): '", block.group(1), re.M)) if block else set()
+    drawn = set(re.findall(r"^\s*(\w+): '", block.group(1), re.M)) if block else set()
+    return drawn | {t["icon"] for t in types if t.get("svg")}
 
 
 def check(d, types, icon_keys):
@@ -109,13 +110,18 @@ def check(d, types, icon_keys):
         err.append("wins: at least one win is needed")
     if len(wins) > SPANS[span][0]:
         warn.append(f"wins: {len(wins)} wins for span '{span}'; the most that reads well is {SPANS[span][0]}")
-    awarded = 0
+    awarded = untagged = 0
     for i, w in enumerate(wins, 1):
         at = f"wins[{i}]"
         for f in ("date", "text", "source"):
             need(w, f, at)
         if isinstance(w.get("date"), str) and not (DATE.match(w["date"]) and real_date(w["date"][-10:])):
             err.append(f"{at}.date: use YYYY-MM-DD or 'logged YYYY-MM-DD'")
+        src = str(w.get("source", ""))
+        if re.match(r"\s*(calendar|calendario)\b", src, re.I) and not re.search(r";|you told me|me dijiste|email|correo|notes?\b|notas?\b|chat", src, re.I):
+            warn.append(f"{at}: the only record is a calendar entry, which shows a plan, not that it happened. Add a second record or the user's word, or drop the win")
+        if not w.get("type"):
+            untagged += 1
         if w.get("kind") not in KINDS:
             err.append(f"{at}.kind: must be one of {', '.join(sorted(KINDS))}")
         if w.get("type") is not None and w["type"] not in keys:
@@ -131,6 +137,8 @@ def check(d, types, icon_keys):
                 warn.append(f"{at}.context.text opens with the statistic: start with what the person did")
             if not str(c.get("url", "")).startswith(("http://", "https://")):
                 err.append(f"{at}.context.url: must be the address of the page you opened")
+    if wins and untagged == len(wins):
+        warn.append("no win has a \"type\": tag the ones that plainly fit a badge (python3 build.py --types)")
     if awarded != 1:
         err.append(f"wins: exactly one win carries \"award\": true (found {awarded})")
 
@@ -162,8 +170,8 @@ def check(d, types, icon_keys):
     sh = d.get("share")
     if sh is not None:
         need(sh, "title", "share")
-        if len(sh.get("stats") or []) > 3:
-            err.append("share.stats: at most 3")
+        if len(sh.get("stats") or []) > 4:
+            err.append("share.stats: at most 4")
         if re.match(r"\s*(\d|In \d{4}\b|En \d{4}\b)", sh.get("fact") or ""):
             warn.append("share.fact opens with the statistic: start with what the person did, then the figure")
         if len(sh.get("alt") or "") > 250:
@@ -202,6 +210,7 @@ def share_lines(sh):
              "Banner": sh.get("title", "")}
     for i, s in enumerate(sh.get("stats") or [], 1):
         lines[f"Number {i}"] = f"{s.get('value', '')} {s.get('label', '')}"
+    lines["Other badges"] = ", ".join(b.get("name", "") for b in sh.get("also") or [])
     lines.update({"Fact": sh.get("fact", ""), "Thanks": sh.get("thanks", ""), "Footer": sh.get("footer", "")})
     return {k: v for k, v in lines.items() if v}
 
@@ -228,6 +237,10 @@ def build(d, types):
             d["type"]["runnerUp"] = by_key[runner]["name"]
     else:
         d.pop("type", None)
+    order = [t["key"] for t in types]
+    others = sorted((k for k in counts if k != top), key=lambda k: (-counts[k], order.index(k)))[:4]
+    d["badges"] = [{"name": by_key[k]["name"], "icon": by_key[k]["icon"]} for k in others]
+    d["icons"] = {t["icon"]: t["svg"] for t in types if t.get("svg")}
     d.setdefault("questions", QUESTIONS)
     sh = d.get("share")
     if sh is not None:
@@ -238,6 +251,7 @@ def build(d, types):
         else:
             sh["type"] = ""
             sh.pop("lead", None)
+        sh.setdefault("also", d["badges"])
         if english:
             sh.setdefault("footer", "Made with AI from my own records")
     return top, runner, counts
@@ -249,18 +263,28 @@ def main():
     ap.add_argument("--out", help="where to write the page (default: celebrate-<today>.html next to the data file)")
     ap.add_argument("--no-open", action="store_true", help="do not open the page in a browser")
     ap.add_argument("--check", action="store_true", help="check the data and stop")
-    ap.add_argument("--types", action="store_true", help="list the types")
+    ap.add_argument("--types", action="store_true", help="list the types and icons")
+    ap.add_argument("--labels", action="store_true", help="print the page labels, to translate")
     a = ap.parse_args()
 
     types = load_types()
+    template = (HERE / "award.html").read_text(encoding="utf-8")
+    icon_keys = icons(template, types)
+    for t in types:
+        if t["icon"] not in icon_keys:
+            print(f"ERROR  types.json: '{t['key']}' uses icon '{t['icon']}', which is not drawn. Add an \"svg\" to that type or pick one of: {', '.join(sorted(icon_keys))}")
+            return 1
     if a.types:
         for t in types:
             print(f"{t['key']:<13} {t['name']:<18} {t['counts']}")
+        print("\nIcons:", ", ".join(sorted(icon_keys)))
+        return 0
+    if a.labels:
+        print(re.search(r"var LABELS = (\{.*?\n  \});", template, re.S).group(1))
         return 0
     if not a.data:
         ap.error("give the data file, or --types")
 
-    template = (HERE / "award.html").read_text(encoding="utf-8")
     try:
         d = json.loads(pathlib.Path(a.data).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as e:
@@ -270,7 +294,7 @@ def main():
     err = shape(d)
     warn = []
     if not err:
-        err, warn = check(d, types, icons(template))
+        err, warn = check(d, types, icon_keys)
     for w in warn:
         print("WARN  ", w)
     for e in err:

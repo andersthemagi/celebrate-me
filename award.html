@@ -117,7 +117,7 @@
 
   /* Text that sits straight on the cloth keeps clear of the sash; patches may overlap it. */
   @media (max-width: 899px) {
-    .sashed .type-line, .sashed .runner, .sashed .award-for, .sashed .award-meta, .sashed > h2, .sashed > .note { margin-left: calc(var(--sash-w) + 12px); margin-right: 0; }
+    .sashed .type-line, .sashed .also-h, .sashed .minis, .sashed .award-for, .sashed .award-meta, .sashed > h2, .sashed > .note { margin-left: calc(var(--sash-w) + 12px); margin-right: 0; }
     .sashed .type-line, .sashed .award-for { max-width: none; }
     .hero, .award { justify-items: stretch; }
     .hero .badge, .award .tails { justify-self: center; }
@@ -134,6 +134,11 @@
   .type-line { max-width: 34ch; margin: 30px auto 0; font-size: 19px; text-wrap: pretty; }
   .runner { margin-top: 10px; font-size: 15px; }
   .runner b { font-weight: 700; }
+  .also-h { margin-top: 22px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .minis { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+  .minis li { width: 78px; display: grid; justify-items: center; gap: 6px; font-size: 12px; font-weight: 700; line-height: 1.15; text-align: center; }
+  .mini { width: 48px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background-color: var(--marigold); box-shadow: 0 0 0 3px #24324a, 0 4px 8px -3px rgba(0,0,0,.35); }
+  .mini svg { width: 62%; }
 
   /* Award banner */
   .banner { display: inline-block; padding: 14px 28px; border-radius: 6px; text-align: center; max-width: 100%;
@@ -235,6 +240,11 @@
   .c-stats .c-stat:nth-child(1) { background-color: var(--k-band); color: var(--k-band-text); }
   .c-stats .c-stat:nth-child(2) { background-color: var(--k-alt); color: var(--k-alt-text); }
   .c-stats .c-stat:nth-child(3) { background-color: var(--k-fill); color: var(--k-fill-text); }
+  .c-stats .c-stat:nth-child(4) { background-color: var(--k-thread); color: var(--k-ground); }
+  .c-also { display: flex; justify-content: center; gap: 1.6cqw; margin: 0; padding: 0; list-style: none; }
+  .c-also:empty { display: none; }
+  .c-also li { width: 14cqw; display: grid; justify-items: center; gap: 1cqw; font-size: 2cqw; font-weight: 700; line-height: 1.1; }
+  .c-also .mini { width: 8.6cqw; background-color: var(--k-fill); box-shadow: 0 0 0 .5cqw var(--k-thread), 0 1cqw 1.6cqw -.8cqw rgba(0,0,0,.35); --i-a: var(--k-band); --i-line: var(--k-thread); }
   .c-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3.4cqw; text-align: center; }
   .c-tag { padding: 1.3cqw 3cqw; border-radius: 1.2cqw; background-color: #fbf6ea; color: #24324a; font-weight: 700; font-size: 3.3cqw; transform: rotate(-2deg);
     box-shadow: 0 0 0 .5cqw var(--k-thread), 0 1cqw 2cqw -.6cqw rgba(0,0,0,.3); text-align: left; }
@@ -251,15 +261,13 @@
   .c-foot { width: 100%; display: flex; justify-content: space-between; align-items: end; gap: 3cqw; font-size: 2.2cqw; text-align: left; line-height: 1.3;
     padding-top: 2cqw; border-top: .35cqw dashed color-mix(in srgb, var(--k-text) 45%, transparent); }
   .c-foot-l { display: grid; gap: .5cqw; }
-  .c-credit { display: inline-flex; align-items: center; gap: 1cqw; }
-  .c-credit img { width: 3cqw; height: auto; }
   .c-repo { font-weight: 700; white-space: nowrap; }
   .c-logo { max-height: 8cqw; max-width: 22cqw; object-fit: contain; }
   .card.hide-type .badge-ribbon { display: none; }
   .card.hide-type .badge-scene svg { left: 19%; top: 17%; width: 62%; }
   .card.hide-type .badge-rim text { display: none; }
   .card.hide-title .c-banner, .card.hide-stats .c-stats, .card.hide-fact .c-fact, .card.hide-thanks .c-thanks,
-  .card.hide-foot .c-foot-text, .card.hide-credit .c-credit, .card.hide-credit .c-repo, .card.hide-tag .c-tag, .card.hide-photo .c-photo { display: none; }
+  .card.hide-foot .c-foot-text, .card.hide-credit .c-repo, .card.hide-also .c-also, .card.hide-tag .c-tag, .card.hide-photo .c-photo { display: none; }
   .card.hide-sash .c-sash { display: none; }
 
   /* Story: phones cover the top and bottom of a story, so the padding there is deep. */
@@ -278,16 +286,21 @@
   .card.f-wide { aspect-ratio: 1200 / 675; --sw: 13cqw; --p: 9.6cqw; padding: 3.4cqw 4cqw 3cqw 3cqw; gap: 3cqw; }
   .card.f-wide::before { left: 3cqw; }
   .card.f-wide .c-sash { gap: calc(var(--p) * .12); }
-  .card.f-wide .c-main { display: grid; text-align: left; align-items: center; justify-items: start; column-gap: 4cqw; row-gap: 1.6cqw;
-    grid-template-columns: 38cqw minmax(0, 1fr); grid-template-rows: auto 1fr auto auto auto 1fr auto;
-    grid-template-areas: "hero tag" "hero ." "hero banner" "hero fact" "hero thanks" "hero ." "hero foot"; }
+  .card.f-wide .c-main { display: grid; text-align: left; align-items: center; justify-items: start; column-gap: 4cqw; row-gap: 1.3cqw;
+    grid-template-columns: 38cqw minmax(0, 1fr); grid-template-rows: auto 1fr auto auto auto auto 1fr auto;
+    grid-template-areas: "hero tag" "hero ." "hero banner" "hero also" "hero fact" "hero thanks" "hero ." "hero foot"; }
+  .card.f-wide .c-also { grid-area: also; gap: 1cqw; }
+  .card.f-wide .c-also li { width: auto; } .card.f-wide .c-also li > span:last-child { display: none; }
+  .card.f-wide .c-also .mini { width: 5.2cqw; }
+  .card.f-wide.n4, .card.f-square.n4 { --p: 8.4cqw; } .card.f-square.n4 { --p: 11.6cqw; }
+  .card.f-square .c-also li { width: 13cqw; font-size: 1.9cqw; } .card.f-square .c-also .mini { width: 7.4cqw; }
+  .card.f-story .c-also li { width: 15cqw; font-size: 2.4cqw; } .card.f-story .c-also .mini { width: 10cqw; }
   .card.f-wide .c-tag { grid-area: tag; font-size: 2cqw; padding: .9cqw 1.9cqw; }
   .card.f-wide .c-hero { grid-area: hero; justify-self: stretch; }
-  .card.f-wide .c-banner { grid-area: banner; font-size: 3.3cqw; padding: 1.7cqw 2.6cqw; }
+  .card.f-wide .c-banner { grid-area: banner; font-size: 3cqw; padding: 1.5cqw 2.4cqw; }
   .card.f-wide .c-fact { grid-area: fact; font-size: 1.9cqw; }
   .card.f-wide .c-thanks { grid-area: thanks; font-size: 1.9cqw; }
   .card.f-wide .c-foot { grid-area: foot; font-size: 1.4cqw; padding-top: 1.2cqw; border-top-width: .25cqw; }
-  .card.f-wide .c-credit img { width: 2cqw; }
   .card.f-wide .c-logo { max-height: 5cqw; }
 
   /* Studio controls */
@@ -322,7 +335,7 @@
 <body>
 <main id="page"></main>
 
-<!-- build.py fills this JSON from your data file. The fields are described in schema.md. -->
+<!-- build.py fills this JSON from your data file. The fields are described in SKILL.md. -->
 <script id="data" type="application/json">
 {
   "name": "Sam",
@@ -391,11 +404,11 @@
     patterns: "Patterns in your records", youSaid: "You said",
     readings: "What it might say about you", readingsNote: "A reading, not a verdict. Keep what fits.",
     took: "What it took", says: "What it might say",
-    questions: "Two questions for you", credit: "Presented by Andrés of Red Mage", makeYours: "Make yours: github.com/{repo}", shareH: "Your card",
+    questions: "Two questions for you", also: "Also earned", credit: "Presented by Andrés of Red Mage", makeYours: "Make yours: github.com/{repo}", shareH: "Your card",
     shareIntro: "Optional. Add your photo, change the format, colours, badge and lettering, or click any text on the card to edit it. Nothing is posted for you.",
     format: "Format", style: "Colours", font: "Lettering", icon: "Badge", lead: "Badge top line", show: "Show", photo: "Your photo", logo: "Your logo", remove: "Remove",
     cBg: "Background", cFill: "Badge", cBand: "Band", cAlt: "Second patch", cThread: "Thread", cSash: "Sash",
-    sTag: "Name tag", sType: "Type", sTitle: "Banner", sStats: "Numbers", sFact: "Fact", sThanks: "Thanks", sSash: "Sash", sFoot: "Footer", sCredit: "Credit",
+    sTag: "Name tag", sType: "Type", sTitle: "Banner", sStats: "Numbers", sFact: "Fact", sThanks: "Thanks", sSash: "Sash", sFoot: "Footer", sCredit: "Link", sAlso: "Other badges",
     download: "Download image", working: "Making the image…", reset: "Reset", contrastOk: "Lowest text contrast {r}:1, readable.",
     contrastBad: "Lowest text contrast {r}:1. Below 4.5:1 is hard to read; pick darker or lighter colours.",
     footAi: "An AI made this page. Every win above comes from your own records or from what you said, and each figure links to its source.",
@@ -426,8 +439,16 @@
     star: '<path d="M32 6l8 17 18 2-13 12 4 18-17-9-17 9 4-18L6 25l18-2z" class="a"/>',
     music: '<path d="M24 46V16l26-6v30" class="l"/><circle cx="18" cy="46" r="7" class="a"/><circle cx="44" cy="40" r="7" class="a"/>',
     camera: '<rect x="8" y="20" width="48" height="32" rx="4" class="a"/><circle cx="32" cy="36" r="9" class="f"/><path d="M22 20l4-6h12l4 6" class="l"/>',
-    leaf: '<path d="M12 52C12 26 28 12 54 10c0 26-16 42-42 42z" class="a"/><path d="M12 52L40 24" class="l"/>'
+    leaf: '<path d="M12 52C12 26 28 12 54 10c0 26-16 42-42 42z" class="a"/><path d="M12 52L40 24" class="l"/>',
+    mic: '<rect x="23" y="6" width="18" height="32" rx="9" class="a"/><path d="M14 30c0 10 8 16 18 16s18-6 18-16M32 46v10M22 57h20" class="l"/>',
+    clipboard: '<rect x="12" y="12" width="40" height="46" rx="4" class="f"/><rect x="23" y="6" width="18" height="11" rx="3" class="a"/><path d="M20 31l4 4 7-8M37 31h9M20 45l4 4 7-8M37 45h9" class="l"/>',
+    wrench: '<path d="M43 7a13 13 0 0 0-9 18L9 50l5 5 25-25a13 13 0 0 0 18-9l-9 5-6-6z" class="a"/>',
+    medal: '<path d="M20 6l12 18L44 6" class="l w"/><circle cx="32" cy="40" r="17" class="a"/><path d="M32 30l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" class="f"/>',
+    anchor: '<circle cx="32" cy="12" r="6" class="f"/><path d="M32 18v38M21 28h22" class="l w"/><path d="M10 38c2 12 12 18 22 18s20-6 22-18" class="l w"/>',
+    megaphone: '<path d="M8 26h10l28-14v40L18 38H8z" class="a"/><path d="M18 38l4 17h8l-3-14M53 24c3 4 3 12 0 16" class="l"/>'
   };
+  // Custom badges: build.py passes the drawings from types.json.
+  Object.keys(d.icons || {}).forEach(function (k) { ICONS[k] = d.icons[k]; });
   var KIND_ICON = { work: "build", learning: "book", people: "people", life: "home" };
   var KIND_TONE = { work: "t-cobalt", learning: "t-kelly", people: "t-tomato", life: "t-marigold" };
   var TONES = ["t-tomato", "t-kelly", "t-cobalt", "t-marigold"];
@@ -458,6 +479,11 @@
     b.setIcon = function (k) { slot.innerHTML = ""; slot.appendChild(icon(k)); };
     b.fit = function () { b.classList.toggle("no-name", !nm.textContent.trim()); fit(nm, 11.5, 4, "cqw", ribbon); };
     b.nameNode = nm; b.setLead(lead); b.setIcon(iconName); return b;
+  }
+  function minis(list, cls) {
+    var r = el("ul", cls);
+    (list || []).slice(0, 4).forEach(function (b) { var li = el("li"), c = el("span", "mini"); c.appendChild(icon(b.icon)); li.appendChild(c); li.appendChild(el("span", null, String(b.name).replace(/^The /, ""))); r.appendChild(li); });
+    return r;
   }
   function credit(cls) { var c = el("span", cls); var i = el("img"); i.src = MARK; i.alt = ""; c.appendChild(i); c.appendChild(el("span", null, L.credit)); return c; }
   function fmtDate(s) {
@@ -494,7 +520,7 @@
     var h1 = el("h1", "vh", lead + " " + d.type.name);
     hero.appendChild(h1); hero.appendChild(heroBadge);
     hero.appendChild(el("p", "type-line", d.type.line));
-    if (d.type.runnerUp) { var ru = el("p", "runner muted"); ru.appendChild(document.createTextNode(L.runnerUp + ": ")); ru.appendChild(el("b", null, d.type.runnerUp)); hero.appendChild(ru); }
+    if (d.badges && d.badges.length) { hero.appendChild(el("p", "also-h muted", L.also)); hero.appendChild(minis(d.badges, "minis")); }
     sash.appendChild(hero);
   }
 
@@ -597,7 +623,7 @@
                   serif: ["Serif", "DM Serif Display", "Rubik"], round: ["Rounded", "Rubik", "Rubik"] };
     var DEFAULT = { format: "portrait", preset: "chambray", colors: PRESETS.chambray.slice(), font: "varsity", custom: "", photo: "",
                     icon: sh.icon || (d.type && d.type.icon) || "star", lead: sh.lead || L.cardLead,
-                    show: { tag: !!(sh.tag || sh.kicker), type: !!sh.type, title: !!sh.title, stats: !!(sh.stats && sh.stats.length), fact: !!sh.fact, thanks: !!sh.thanks, sash: true, foot: true, credit: true } };
+                    show: { tag: !!(sh.tag || sh.kicker), type: !!sh.type, title: !!sh.title, stats: !!(sh.stats && sh.stats.length), fact: !!sh.fact, thanks: !!sh.thanks, also: !!(sh.also && sh.also.length), sash: true, foot: true, credit: true } };
     var KEY = "celebrate-card-v3";
     var st;
     try { st = JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { st = null; }
@@ -615,7 +641,7 @@
 
     var sashC = el("div", "c-sash"), photo = null;
     var ss = el("div", "c-stats");
-    (sh.stats || []).slice(0, 3).forEach(function (x) { var s1 = el("div", "c-stat k-satin"); s1.appendChild(editable(el("b", sizeOf(x.value), x.value))); s1.appendChild(editable(el("span", null, x.label))); ss.appendChild(s1); });
+    (sh.stats || []).slice(0, 4).forEach(function (x) { var s1 = el("div", "c-stat k-satin"); s1.appendChild(editable(el("b", sizeOf(x.value), x.value))); s1.appendChild(editable(el("span", null, x.label))); ss.appendChild(s1); });
     sashC.appendChild(ss); card.appendChild(sashC);
     var mainC = el("div", "c-main");
     mainC.appendChild(editable(el("div", "c-tag", sh.tag || sh.kicker || "")));
@@ -623,11 +649,11 @@
     editable(bdg.nameNode); bdg.nameNode.addEventListener("input", function () { bdg.fit(); });
     heroC.appendChild(bdg); mainC.appendChild(heroC);
     mainC.appendChild(editable(el("div", "c-banner k-satin", sh.title || "")));
+    mainC.appendChild(minis(sh.also, "c-also"));
     mainC.appendChild(editable(el("div", "c-fact", sh.fact || "")));
     mainC.appendChild(editable(el("div", "c-thanks", sh.thanks || "")));
     var foot = el("div", "c-foot"), footL = el("div", "c-foot-l");
     footL.appendChild(editable(el("span", "c-foot-text", sh.footer || "")));
-    footL.appendChild(credit("c-credit"));
     footL.appendChild(el("span", "c-repo", L.makeYours.replace("{repo}", REPO)));
     foot.appendChild(footL);
     var logo = null;
@@ -699,7 +725,7 @@
     fFont.appendChild(fsel); fFont.appendChild(ftxt);
 
     var fShow = fs(L.show);
-    [["tag", L.sTag], ["type", L.sType], ["title", L.sTitle], ["stats", L.sStats], ["fact", L.sFact], ["thanks", L.sThanks], ["sash", L.sSash], ["foot", L.sFoot], ["credit", L.sCredit]].forEach(function (p) {
+    [["tag", L.sTag], ["type", L.sType], ["title", L.sTitle], ["stats", L.sStats], ["fact", L.sFact], ["thanks", L.sThanks], ["also", L.sAlso], ["sash", L.sSash], ["foot", L.sFoot], ["credit", L.sCredit]].forEach(function (p) {
       var l = el("label"), i = el("input"); i.type = "checkbox"; i.checked = !!st.show[p[0]];
       i.onchange = function () { st.show[p[0]] = i.checked; apply(); };
       l.appendChild(i); l.appendChild(document.createTextNode(p[1])); fShow.appendChild(l);
@@ -728,6 +754,7 @@
     function apply() {
       card.className = "card " + FORMATS[st.format][3];
       Object.keys(st.show).forEach(function (k) { if (!st.show[k]) card.classList.add("hide-" + k); });
+      card.classList.toggle("n4", ss.children.length > 3);
       var c = st.colors, th = c[4];
       var t = { ground: textOn(c[0], th), fill: textOn(c[1], th), band: textOn(c[2], th), alt: textOn(c[3], th), sash: textOn(c[5], th) };
       [["--k-ground", c[0]], ["--k-fill", c[1]], ["--k-band", c[2]], ["--k-alt", c[3]], ["--k-thread", th], ["--k-sash", c[5]],

@@ -5,176 +5,139 @@ description: Look back over a period, find what the user got done in their own r
 
 # Celebrate
 
-## Goal
+One page, opened in the user's browser: an award for one win, a badge for
+the period when the records support one, dated wins with the record behind
+each, a sourced figure or two, two questions, and an optional share card.
+The user's answers to the questions matter more than the page.
 
-One HTML page, opened for the user: an award naming one win, a type for the
-period when the records support one ("This month you were The Teacher"), a
-dated list of wins with the record behind each, sourced figures that show how uncommon some
-wins are, two reflection questions the user answers, and an optional share card the
-user can restyle and download for any feed. The user's answers to the questions matter more than the page.
-
-Numbers in brackets point to `EVIDENCE.md`, the research behind each rule.
-
-`build.py` does the parts that must come out the same on every model: it
-checks the data, picks the type by counting, fills the page and opens it in
-the browser. You do the reading, the judgement and the conversation.
+You read, judge and talk. `build.py` checks the data, picks the badge by
+counting, builds the page and opens it, the same way on every model. Numbers
+in brackets point to `EVIDENCE.md`; you do not need to read it.
 
 ## Steps
 
-1. **Ask first, in one message.** The user chooses to run this, which is
-   part of why it works [6]. Ask:
-   - Which period: the last 48 hours, this week, this month, or as far back
-     this year as the records go (or since an event they name). A short
-     period works as a quick check on a hard day; a long one shows change.
-     As a regular habit, suggest weekly or monthly; more often than weekly
-     helped less [6].
-   - Which sources to read. List the ones available in this session (email,
-     calendar, meeting notes, task tracker, payments, git, past chats, notes
-     or journal files). Read only the ones they pick.
+1. **Ask first, in one message:**
+   - Which period: last 48 hours, this week, this month, this year, or
+     since an event they name.
+   - Which sources to read. List the ones you can reach (email, calendar,
+     notes, tasks, git, past chats). Read only the ones they pick.
    - What they are proud of that no record would show.
    - Anything to leave out.
-   - Their first name for the page, if you do not know it. With no name,
-     use `""`; never a placeholder.
-   If they skip the questions, use the last 30 days and every available
-   source, and say so.
+   - Their first name, if you do not know it. No name: use `""`.
+   If they skip the questions, use the last 30 days and every source, and
+   say so.
 2. **Collect wins from the records.** A win is anything finished, started,
    learned, sent, survived or done for the first time, small ones included.
-   For each: the date it happened (if a record gives only the date it was
-   logged, write "logged 14 Sep"), one plain sentence of what happened,
-   and where it was found (tool and item, file path, or "you told me"). A
-   calendar entry shows something was planned, not that it happened: count
-   it only with a second record or the user's word. Something the user is
-   proud of with no date ("getting through it") goes in as "you told me",
-   dated the day they said it. Wins come from records
-   and not from praise, because praise without real progress breeds cynicism
-   and generic positive statements backfire for people with low self-esteem
-   [5, 7]. With no access to any records, work from what the user tells
-   you and mark every win "you told me".
-3. **Look for patterns the user has not noticed: 1 to 3, or none.** A
-   pattern needs at least 3 records behind it. Look for:
-   - a skill that shows up across different wins;
-   - something they kept coming back to;
-   - change from the start of the period to the end;
-   - if past chats, notes or journals are a source: something the user
-     called themselves bad at, or complained about, that the records show
-     them doing again and again. Quote their words exactly, with date and
-     source, then list the records that show the opposite. Only use a
-     quote that is self-criticism the records contradict; if there is none,
-     leave the quote out rather than using a weaker one.
-   State each pattern as an observation and ask whether it fits. If they
-   disagree, accept it; do not argue. Evidence alone rarely changes how
-   people judge themselves [9], so offer it once. Do not name conditions
-   (impostor syndrome, anxiety). Skip complaints about health, grief,
-   relationships or anything they asked to leave out. If the frustration
-   was real, say so before showing the pattern. Patterns stay on the page
-   and never go on share cards.
+   For each: the date, one plain sentence, and where you found it (tool and
+   item, file path, or "you told me").
+   - A calendar entry shows a plan, not that it happened: count it only
+     with a second record or the user's word.
+   - A record with only the date it was logged: `"logged YYYY-MM-DD"`.
+   - Something they are proud of with no record: source "you told me",
+     dated the day they said it. If a record covers it, use the record.
+   - No access to records: work from what they tell you.
+   Never invent a win, number or date, and never round up [5, 7].
+3. **Patterns: 0 to 3, each with at least 3 records behind it.** Look for a
+   skill that shows across wins, something they kept returning to, or
+   change from start to end. If their own notes or chats call themselves
+   bad at something the records show them doing repeatedly, quote their
+   words exactly with date and source, then list the records. State a
+   pattern once as an observation and ask if it fits; if they disagree,
+   accept it [9]. Do not name conditions (impostor syndrome, anxiety). Skip
+   health, grief, relationships and anything they asked to leave out.
 4. **Pick the wins and one award.** Up to 4 wins for 48 hours, 8 for a
-   week, 12 for a month, 20 for a year; fewer when the records hold fewer.
-   Several of the same thing (seven posts) are one win each only when the
-   dates matter; otherwise group them. The award goes to the one win with
-   the most effort, risk or change behind it. Name it literally ("Award for
-   sending the first invoice"). No superlatives about the person. If that
-   win is about health, grief, a breakup or legal trouble, ask before
-   making it the award; they may prefer another.
-5. **Tag each win with a type, or none.** `types.json` lists the 12 types
-   and what each one counts (`python3 build.py --types`). Give a win a
-   `type` only when it plainly is that kind of thing; leave the rest
-   untagged. Do not pick the type yourself: `build.py` counts the tags,
-   takes the most common one if it has at least 3 wins, names the
-   runner-up, breaks a tie with the award win, and shows no type when the
-   records are thin, because a label that could not have come out
-   differently is a horoscope [12]. It words the type for the period, not
-   the person ("This month you were") [12]. You write `type.line`: one
-   sentence on what the type means for this person, claiming only what the
-   records show.
-6. **Write 1 to 3 readings** for the biggest wins: what it took (one
-   sentence) and what it might say about the person (one sentence). Moving
-   abroad took leaving the familiar; it might say they pick growth over
-   comfort. A reading may be playful, close to a horoscope, but each one
-   rests on a win from the list. The page labels them as readings, not
-   verdicts, and you ask whether they fit.
-7. **Find context for 1 to 4 wins** (1 for 48 hours, up to 4 for a
-   year). Search for a published figure on how common the thing is in the wider population (how many people start a
-   business, move abroad, give a talk). Open the source, copy the exact
-   sentence, and record publisher, year and URL. No source page opened, no
-   figure. The figure must count people who did what the user did (gave a
-   talk, moved country), not describe their audience, their field or a
-   related trend. If the source's own words do not say what the number
-   counts, or the match is weak, leave it out. Fewer figures is fine.
-   - Good: the user registered a business, and the figure says what share
-     of adults run their own business. Then one sentence linking the two:
-     "You registered yours in March; you are in that group."
-   - Bad: the user taught a workshop for women, and the figure is the share
-     of AI hires who are women. That describes the audience, not the act.
-   If no figure holds up, show none and do not apologise for it.
-   **Write the figure from the accomplishment, never as a bare statistic.**
-   The sentence starts with what the user did and uses the figure as
-   backing, on the page and on the card.
-   - Good: "You gave your first public talk, which [share from the source]
-     of adults have done (Publisher, year)."
-   - Bad: "[N] million people gave a talk last year." That is a fact about
-     the world, not about them.
-   Without web search, skip this step.
-   Do not tell the user how to feel ("you should be proud"); state the
-   fact and let the reflection questions do the rest [7]. Frame it as context ("fewer people do this than you might
-   think"), never as a ranking ("you beat 95%"), and never compare with
-   named people or the user's peers [9]. Comparing with the user's own past,
-   from their records, is the safer comparison [9].
-8. **Write the data file and build the page.** Write
-   `celebrate-data.json` in the working directory; `schema.md` lists the
-   fields. Each number's label says what was done ("people taught"), and a
-   count of one is not a number. Add `"span"`: `"48h"`,
-   `"week"`, `"month"`, `"year"` or `"custom"`. Leave `type` out except for
-   `"type": {"line": "..."}`, which is dropped if no type comes out, and
-   leave `share` out for now. For a language other than English, also fill
-   `labels`: translate every key of `LABELS` in `award.html`, wording
-   `youWere` and `cardLead` for the period ("Este mes fuiste", "Este mes
-   fui"), and write the card footer in that language.
+   week, 12 for a month, 20 for a year. Group repeats (seven posts) unless
+   the dates matter. The award goes to the win with the most effort, risk
+   or change behind it, named literally ("Award for sending the first
+   invoice"), with no superlatives about the person. If that win is about
+   health, grief, a breakup or legal trouble, ask before making it the
+   award.
+5. **Tag wins with a type.** Run `python3 build.py --types` for the list.
+   Give a win a `type` only when it plainly is that kind of thing; leave
+   the rest untagged. Do not choose the badge: `build.py` counts the tags
+   and shows no main badge under 3 wins [12]. You write `type.line`: one
+   sentence on what the badge means for this person, claiming only what
+   the records show (it only appears with a main badge). Smaller badges
+   for the other tagged types are added for you.
+6. **Readings: 1 to 3**, for the biggest wins: what it took (one sentence)
+   and what it might say about the person (one sentence). They may be
+   playful, but each rests on a win from the list.
+7. **Context figures: 0 to 4, only with web search.** Find a published
+   figure on how common the thing is. Open the source and copy the exact
+   sentence, publisher, year and URL. No page opened, no figure.
+   - The figure must count people who did what the user did, not their
+     audience, their field or a trend. Weak match: leave it out.
+   - **Write it from the accomplishment, never as a bare statistic.** Good:
+     "You gave your first public talk, which [share from the source] of
+     adults have done (Publisher, year)." Bad: "[N] million people gave a
+     talk last year."
+   - Never a ranking ("you beat 95%"), never a comparison with named people
+     or peers, and never tell the user how to feel [7, 9].
+8. **Write `celebrate-data.json`** in the working directory, shaped like
+   the skeleton below (`example.json` is a full one). Leave `share` out for
+   now.
 9. **Run `python3 <skill folder>/build.py celebrate-data.json`.** It prints
-   problems in plain words; fix the data and run it again until it writes
-   the page and opens the browser. Give the user the path. With no Python
-   on the machine: copy `award.html`, replace the JSON block by hand, pick
-   the type with the rule in step 5, and open the file (`open`, `xdg-open`
-   or `start`).
-10. **Ask the two questions and stop.** Ask them to pick one win and replay
-   it: what happened, what it was like. Then: what or who made it possible.
-   Replay, not analysis, because analysing a happy memory did worse than
-   replaying it in experiments [3]; crediting others matches the original exercise and
-   gratitude's role in relationships [2, 4]. If the page shows patterns
-   or readings, also ask whether each one fits. These come after the
-   two questions, not instead of them. Accept a short answer or a skip. Do not answer for them, score them or suggest next goals.
-11. **Offer the share card; make it only on a yes.** Write the public
-   text and show it to the user before anything is built: a name tag
-   ("Sam's 2026", or "My 2026" with no name), one banner line, up to 3
-   numbers, at most one context figure written as in step 7 with its
-   source in brackets, and a thanks line. Rules for that text:
-   - The thanks line names the people behind the win ("With thanks to Ana
-     and Leo"), only names the user approves. Ask who they would thank.
-     No names, no line. Crediting others reads warmer than a plain brag
-     [12].
-   - No percentile or ranking against other people [9].
-   - Write it for a stranger: no internal tool names, ticket or PR numbers,
-     or project code names.
-   - Turn sensitive wins into the life event they stand for, said
-     positively: "Moved to Berlin" for a residence permit, "Started a new
-     job" for an offer letter, "Ran my first half marathon" after an
-     illness. Leave out client names, money, health, immigration or legal
-     status, and other people's names unless the user asks for them. A
-     figure about any of these stays on the page and off the card.
-12. **After they approve, build the card.** Add `share` to the data file,
-   with alt text under 250 characters in `share.alt`, and run `build.py`
-   again. It prints the public text as the card will show it, warns about
-   money, health or legal words and refuses a ranking. Read the printout
-   back to the user. Tell them the card on the page can be restyled
-   (size, colours, lettering, photo, logo, which parts show, including the
-   credit line) and downloaded. Then give the alt text and one caption per
-   platform they name (X up to 280 characters, Bluesky up to 300, LinkedIn
-   and Instagram up to 100 words); if they name none, ask which. A caption
-   that leads with thanks or with what they learned lands better than a
-   brag [12]. The footer says AI made it, since posts should [10]. The user
-   downloads and posts it themselves. Never post for them.
+   problems in plain words. Fix the data and run again until it writes the
+   page and opens it. Give the user the path.
+10. **Ask the two questions and stop:** "Pick one win. What happened, and
+   what was it like?" then "What or who made it possible?" [2, 3, 4]. If
+   the page has patterns or readings, then ask whether each fits. Accept a
+   short answer or a skip. Do not answer for them, score them or suggest
+   goals.
+11. **Offer the share card; make it only on a yes.** Write the public text
+   and show it first: a name tag ("Sam's 2026", or "My 2026"), one banner
+   line, up to 4 numbers, at most one context figure with its source in
+   brackets, and a thanks line.
+   - Thanks: only names the user approves. No names, no line [12].
+   - No ranking against other people [9].
+   - Written for a stranger: no tool names, ticket numbers or code names.
+   - Sensitive wins become the life event, said positively: "Moved to
+     Berlin" for a residence permit, "Started a new job" for an offer
+     letter. No client names, money, health, immigration or legal status,
+     and no figure about any of these.
+12. **After they approve,** add `share` to the data file and run `build.py`
+   again. Read its printout of the public text back to the user. Tell them
+   they can restyle the card on the page (size, colours, lettering, photo,
+   logo, which parts show) and download it. Give alt text and one caption
+   per platform they name (X 280 characters, Bluesky 300, LinkedIn and
+   Instagram 100 words); a caption that leads with thanks or what they
+   learned lands better than a brag [12]. Never post for them.
 13. **Close** by offering to run it again in a week or a month. No streaks,
    no reminders unless they ask [6].
+
+## Data file
+
+```json
+{
+  "name": "Sam", "lang": "en", "span": "month",
+  "period": "1 to 30 November 2026",
+  "award": { "title": "Award for <the win, literally>", "for": "One sentence on why this win.", "date": "2026-11-19" },
+  "type": { "line": "One sentence on what the badge means for this person." },
+  "numbers": [ { "value": "25", "label": "people taught" } ],
+  "wins": [
+    { "date": "2026-11-19", "text": "One plain sentence.", "kind": "work",
+      "type": "teacher", "source": "Calendar: Workshop; Email, 20 Nov", "award": true,
+      "context": { "text": "What the user did, backed by the figure.", "quote": "Exact sentence from the source.",
+                   "publisher": "Org", "year": "2025", "url": "https://..." } }
+  ],
+  "patterns": [ { "text": "The pattern in one sentence.", "evidence": ["record", "record", "record"] } ],
+  "readings": [ { "win": "The win in a few words", "took": "What it took.", "says": "What it might say." } ],
+  "share": { "tag": "Sam's November", "title": "One public line",
+             "stats": [ { "value": "25", "label": "people taught" } ],
+             "fact": "", "thanks": "With thanks to Ana and Leo", "alt": "Alt text under 250 characters." }
+}
+```
+
+- `span`: `48h`, `week`, `month`, `year` or `custom`. `kind`: `work`,
+  `learning`, `people` or `life`. Dates are `YYYY-MM-DD`. Wins oldest first;
+  exactly one has `"award": true`.
+- Optional per win: `type`, `context`, and `icon` (a key from `--types`).
+- `numbers` (0 to 4) and `share.stats` (0 to 4): the label says what was
+  done. A count of one is not a number: drop it, or make the thing itself
+  the value (`"Berlin"`, label `"moved to"`).
+- Another language: set `lang`, write everything in it, and add `labels`
+  with a translation of each key printed by `python3 build.py --labels`,
+  plus `share.footer`.
 
 ## Wellbeing boundary
 
@@ -200,16 +163,9 @@ on health, and it cannot replace care from a qualified health professional
 
 ## Rules
 
-- Every win has a record the user can check, or is marked "you told me". No
-  invented wins, numbers or dates, and no rounding up.
+- Every win has a record the user can check, or says "you told me".
 - Every context figure has an opened source, quoted exactly.
 - The page stays a local file unless the user asks to publish it.
 - Plain sentences: "Sent the first invoice to a new client", not a slogan.
-
-## Done when
-
-- `build.py` ran without errors, the page opened, and every win and figure
-  on it has a source.
-- The user has been asked the two questions.
-- The share card, captions and alt text exist only if the user approved
-  the public text.
+- Done when `build.py` ran clean, the page opened, the two questions were
+  asked, and any card text was approved before it was built.

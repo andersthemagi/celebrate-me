@@ -47,20 +47,40 @@ python3 build.py example.json
 
 ## How it works
 
-The agent writes a data file (`schema.md` lists the fields). `build.py` does
+The agent writes a data file. `build.py` does
 the rest the same way on every model: it checks the data, counts the badge
 type, fills `award.html` and opens it.
 
 ```
 python3 build.py celebrate-data.json          # check, build, open
 python3 build.py celebrate-data.json --check  # check only
-python3 build.py --types                      # list the 12 types
+python3 build.py --types                      # list the 23 badge types and the icons
 ```
 
 A mid-size model is enough; most of the work is reading records and
-following rules. Small models work too: check their captions and context
-figures yourself. The agent needs web search for the context figures and
+following rules. Small and open-weight models work too (tested on GLM 5.3
+Flash, Gemma 4 and GPT-OSS 120B on 8 December 2026): read `build.py`'s
+warnings and check their wording yourself. The agent needs web search for the context figures and
 skips them without it.
+
+## Make your own badge
+
+Add one line to `types.json`:
+
+```json
+{ "key": "baker", "name": "The Baker", "icon": "star", "counts": "loaves, cakes, things that rose" }
+```
+
+`icon` is any icon listed by `python3 build.py --types`. To draw your own,
+give the type a new `icon` name and an `svg` field: shapes on a 64 by 64
+grid, with `class="a"` for the main colour, `class="f"` for white and
+`class="l"` for a line. The badge picks up the card's colours, so it
+matches the rest.
+
+```json
+{ "key": "baker", "name": "The Baker", "icon": "loaf", "counts": "loaves, cakes, things that rose",
+  "svg": "<path d='M10 40c0-14 10-22 22-22s22 8 22 22v8H10z' class='a'/><path d='M22 26l4 8M32 24v10M42 26l-4 8' class='l'/>" }
+```
 
 ## What it is not
 
@@ -73,11 +93,10 @@ including where the evidence is weak.
 | File | What it is |
 |---|---|
 | `SKILL.md` | the steps the agent follows |
-| `schema.md` | the fields of the data file |
 | `example.json` | a made-up year, ready to build |
 | `build.py` | checks the data, picks the type, builds and opens the page |
 | `award.html` | the page and share card |
-| `types.json` | the 12 types and what each one counts |
+| `types.json` | the 23 badge types and what each one counts |
 | `EVIDENCE.md` | sources |
 | `tests/` | seven made-up people to try the skill on |
 
