@@ -69,7 +69,7 @@
     .sashed > .tag { grid-column: 1 / -1; justify-self: start; }
     .sashed > .hero { grid-row: 2; }
     .sashed > .award { grid-row: 3; }
-    .sashed > .numbers { grid-column: 1; grid-row: 2 / span 2; flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: flex-start; margin-top: 64px; gap: 26px; }
+    .sashed > .numbers { grid-column: 1; grid-row: 2 / span 2; flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: space-evenly; margin-top: 36px; gap: 26px; }
     .sashed > ol.wins { grid-column: 1 / -1; }
     .sashed > .numbers .num { width: 122px; }
   }
@@ -203,7 +203,7 @@
   /* Share card. Everything inside .card is drawn into the image. */
   .studio { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
   .studio > * { min-width: 0; }
-  @media (min-width: 900px) { .studio { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); align-items: start; } }
+  @media (min-width: 900px) { .studio { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); align-items: start; } .card-wrap { position: sticky; top: 24px; } }
   .card-wrap { width: min(420px, 100%); container-type: inline-size; justify-self: center; border-radius: 10px; box-shadow: 0 0 0 3px var(--thread), var(--lift); }
   .card {
     --k-ground: #cfe0ee; --k-fill: #f2b632; --k-band: #a93322; --k-alt: #27693f; --k-thread: #24324a; --k-sash: #dccb9c;
@@ -217,10 +217,11 @@
                       repeating-linear-gradient(-45deg, rgba(0,0,0,.06) 0 .5cqw, transparent .5cqw 1.6cqw);
   }
   .card::before { content: ""; position: absolute; z-index: -1; left: 4cqw; top: 0; bottom: 0; width: var(--sw); background-color: var(--k-sash);
-    background-image: repeating-linear-gradient(to bottom, var(--k-sash-text) 0 2cqw, transparent 2cqw 3.4cqw),
-                      repeating-linear-gradient(to bottom, var(--k-sash-text) 0 2cqw, transparent 2cqw 3.4cqw),
+    --st: color-mix(in srgb, var(--k-sash-text) 62%, transparent);
+    background-image: repeating-linear-gradient(to bottom, var(--st) 0 1.5cqw, transparent 1.5cqw 2.5cqw),
+                      repeating-linear-gradient(to bottom, var(--st) 0 1.5cqw, transparent 1.5cqw 2.5cqw),
                       repeating-linear-gradient(28deg, rgba(255,255,255,.14) 0 .5cqw, transparent .5cqw 1.7cqw);
-    background-size: .45cqw 100%, .45cqw 100%, auto; background-position: 1.4cqw 0, calc(100% - 1.4cqw) 0, 0 0; background-repeat: no-repeat, no-repeat, repeat;
+    background-size: .32cqw 100%, .32cqw 100%, auto; background-position: 1.3cqw 0, calc(100% - 1.3cqw) 0, 0 0; background-repeat: no-repeat, no-repeat, repeat;
     box-shadow: 0 0 2.4cqw rgba(0,0,0,.18); }
   .card.hide-sash::before { display: none; }
   .card [contenteditable]:hover { outline: 1px dashed currentColor; outline-offset: 2px; }
@@ -232,19 +233,19 @@
     font-size: calc(var(--p) * .135); line-height: 1.1; box-shadow: 0 0 0 calc(var(--p) * .04) var(--k-thread), 0 1cqw 2cqw -.6cqw rgba(0,0,0,.35); }
   .c-stat::before { content: ""; position: absolute; inset: calc(var(--p) * .065); border-radius: 50%; border: calc(var(--p) * .016) dashed currentColor; opacity: .6; }
   .c-stat b { display: block; font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400; font-size: calc(var(--p) * .32); line-height: 1; }
-  .c-stat b { white-space: nowrap; } .c-stat b.mid { font-size: calc(var(--p) * .26); } .c-stat b.long { font-size: calc(var(--p) * .2); } .c-stat b.xlong { font-size: calc(var(--p) * .15); }
+  .c-stat b { white-space: nowrap; } .c-stat b.mid { font-size: calc(var(--p) * .26); } .c-stat b.long { font-size: calc(var(--p) * .185); } .c-stat b.xlong { font-size: calc(var(--p) * .15); }
   .c-stat:nth-child(odd) { transform: rotate(-4deg); } .c-stat:nth-child(even) { transform: rotate(3deg); }
   /* Patches spread down the whole sash, so no stretch of it is left bare. */
-  .c-stats { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: calc(var(--p) * .12); }
+  .c-stats { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: calc(var(--p) * .1); }
   .c-stats:empty { display: none; }
-  .c-stats .c-stat:nth-child(1) { background-color: var(--k-band); color: var(--k-band-text); }
-  .c-stats .c-stat:nth-child(2) { background-color: var(--k-alt); color: var(--k-alt-text); }
-  .c-stats .c-stat:nth-child(3) { background-color: var(--k-fill); color: var(--k-fill-text); }
-  .c-stats .c-stat:nth-child(4) { background-color: var(--k-thread); color: var(--k-ground); }
-  .c-also { display: flex; justify-content: center; gap: 1.6cqw; margin: 0; padding: 0; list-style: none; }
-  .c-also:empty { display: none; }
-  .c-also li { width: 14cqw; display: grid; justify-items: center; gap: 1cqw; font-size: 2cqw; font-weight: 700; line-height: 1.1; }
-  .c-also .mini { width: 8.6cqw; background-color: var(--k-fill); box-shadow: 0 0 0 .5cqw var(--k-thread), 0 1cqw 1.6cqw -.8cqw rgba(0,0,0,.35); --i-a: var(--k-band); --i-line: var(--k-thread); }
+  .c-stat.s1 { background-color: var(--k-band); color: var(--k-band-text); }
+  .c-stat.s2 { background-color: var(--k-alt); color: var(--k-alt-text); }
+  .c-stat.s3 { background-color: var(--k-fill); color: var(--k-fill-text); }
+  .c-stat.s4 { background-color: var(--k-thread); color: var(--k-ground); }
+  /* The smaller badges earned for other types sit between the patches, as on a real sash. */
+  .c-stats .mini { width: calc(var(--p) * var(--m, .62)); flex: none; background-color: var(--k-fill); --i-a: var(--k-band); --i-line: var(--k-thread);
+    box-shadow: 0 0 0 calc(var(--p) * .035) var(--k-thread), 0 1cqw 1.6cqw -.8cqw rgba(0,0,0,.35); }
+  .c-stats .mini:nth-child(4n + 2) { transform: rotate(6deg); } .c-stats .mini:nth-child(4n) { transform: rotate(-5deg); }
   .c-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3.4cqw; text-align: center; }
   .c-tag { padding: 1.3cqw 3cqw; border-radius: 1.2cqw; background-color: #fbf6ea; color: #24324a; font-weight: 700; font-size: 3.3cqw; transform: rotate(-2deg);
     box-shadow: 0 0 0 .5cqw var(--k-thread), 0 1cqw 2cqw -.6cqw rgba(0,0,0,.3); text-align: left; }
@@ -257,7 +258,8 @@
     text-transform: uppercase; font-size: 4.6cqw; line-height: 1.1; box-shadow: 0 0 0 .6cqw var(--k-thread), 0 1.2cqw 2.4cqw -.8cqw rgba(0,0,0,.35); }
   .c-banner::before { content: ""; position: absolute; inset: .9cqw; border-radius: .4cqw; border: .3cqw dashed var(--k-band-text); opacity: .6; }
   .c-fact { font-size: 2.9cqw; line-height: 1.35; font-weight: 400; }
-  .c-thanks { font-size: 3cqw; line-height: 1.3; font-weight: 700; }
+  .c-thanks { font-size: 3cqw; line-height: 1.3; font-weight: 700; text-wrap: balance; }
+  .c-thanks:empty, .c-fact:empty { display: none; }
   .c-foot { width: 100%; display: flex; justify-content: space-between; align-items: end; gap: 3cqw; font-size: 2.2cqw; text-align: left; line-height: 1.3;
     padding-top: 2cqw; border-top: .35cqw dashed color-mix(in srgb, var(--k-text) 45%, transparent); }
   .c-foot-l { display: grid; gap: .5cqw; }
@@ -266,8 +268,8 @@
   .card.hide-type .badge-ribbon { display: none; }
   .card.hide-type .badge-scene svg { left: 19%; top: 17%; width: 62%; }
   .card.hide-type .badge-rim text { display: none; }
-  .card.hide-title .c-banner, .card.hide-stats .c-stats, .card.hide-fact .c-fact, .card.hide-thanks .c-thanks,
-  .card.hide-foot .c-foot-text, .card.hide-credit .c-repo, .card.hide-also .c-also, .card.hide-tag .c-tag, .card.hide-photo .c-photo { display: none; }
+  .card.hide-title .c-banner, .card.hide-stats .c-stat, .card.hide-fact .c-fact, .card.hide-thanks .c-thanks,
+  .card.hide-foot .c-foot-text, .card.hide-credit .c-repo, .card.hide-also .c-stats .mini, .card.hide-tag .c-tag, .card.hide-photo .c-photo { display: none; }
   .card.hide-sash .c-sash { display: none; }
 
   /* Story: phones cover the top and bottom of a story, so the padding there is deep. */
@@ -287,14 +289,8 @@
   .card.f-wide::before { left: 3cqw; }
   .card.f-wide .c-sash { gap: calc(var(--p) * .12); }
   .card.f-wide .c-main { display: grid; text-align: left; align-items: center; justify-items: start; column-gap: 4cqw; row-gap: 1.3cqw;
-    grid-template-columns: 38cqw minmax(0, 1fr); grid-template-rows: auto 1fr auto auto auto auto 1fr auto;
-    grid-template-areas: "hero tag" "hero ." "hero banner" "hero also" "hero fact" "hero thanks" "hero ." "hero foot"; }
-  .card.f-wide .c-also { grid-area: also; gap: 1cqw; }
-  .card.f-wide .c-also li { width: auto; } .card.f-wide .c-also li > span:last-child { display: none; }
-  .card.f-wide .c-also .mini { width: 5.2cqw; }
-  .card.f-wide.n4, .card.f-square.n4 { --p: 8.4cqw; } .card.f-square.n4 { --p: 11.6cqw; }
-  .card.f-square .c-also li { width: 13cqw; font-size: 1.9cqw; } .card.f-square .c-also .mini { width: 7.4cqw; }
-  .card.f-story .c-also li { width: 15cqw; font-size: 2.4cqw; } .card.f-story .c-also .mini { width: 10cqw; }
+    grid-template-columns: 38cqw minmax(0, 1fr); grid-template-rows: auto 1fr auto auto auto 1fr auto;
+    grid-template-areas: "hero tag" "hero ." "hero banner" "hero fact" "hero thanks" "hero ." "hero foot"; }
   .card.f-wide .c-tag { grid-area: tag; font-size: 2cqw; padding: .9cqw 1.9cqw; }
   .card.f-wide .c-hero { grid-area: hero; justify-self: stretch; }
   .card.f-wide .c-banner { grid-area: banner; font-size: 3cqw; padding: 1.5cqw 2.4cqw; }
@@ -641,7 +637,24 @@
 
     var sashC = el("div", "c-sash"), photo = null;
     var ss = el("div", "c-stats");
-    (sh.stats || []).slice(0, 4).forEach(function (x) { var s1 = el("div", "c-stat k-satin"); s1.appendChild(editable(el("b", sizeOf(x.value), x.value))); s1.appendChild(editable(el("span", null, x.label))); ss.appendChild(s1); });
+    var stats = (sh.stats || []).slice(0, 4), also = (sh.also || []).slice(0, 4);
+    for (var k = 0; k < Math.max(stats.length, also.length); k++) {
+      if (stats[k]) { var s1 = el("div", "c-stat k-satin s" + (k + 1)); s1.appendChild(editable(el("b", sizeOf(stats[k].value), stats[k].value))); s1.appendChild(editable(el("span", null, stats[k].label))); ss.appendChild(s1); }
+      if (also[k]) { var m1 = el("span", "mini"); m1.title = also[k].name; m1.appendChild(icon(also[k].icon)); ss.appendChild(m1); }
+    }
+    // Patches shrink together when the sash would not hold them all.
+    var SASH = { portrait: [15.5, 111], square: [13, 88], story: [18.5, 144], wide: [9.6, 46] };
+    function fitSash() {
+      var ns = st.show.stats ? stats.length : 0, nm = st.show.also ? also.length : 0, ph = st.photo ? 1 : 0, f = SASH[st.format] || SASH.portrait;
+      var m = ns ? .62 : .9, p;
+      // Drop small badges before the patches get too small to read.
+      for (;; nm--) {
+        p = Math.min(f[0], f[1] / Math.max(ns + nm * m + ph * 1.2 + Math.max(0, ns + nm + ph - 1) * .16, 1));
+        if (p >= f[0] * .82 || !nm) break;
+      }
+      Array.prototype.forEach.call(ss.querySelectorAll(".mini"), function (n, i) { n.style.display = i < nm ? "" : "none"; });
+      card.style.setProperty("--p", p.toFixed(2) + "cqw"); card.style.setProperty("--m", m);
+    }
     sashC.appendChild(ss); card.appendChild(sashC);
     var mainC = el("div", "c-main");
     mainC.appendChild(editable(el("div", "c-tag", sh.tag || sh.kicker || "")));
@@ -649,7 +662,6 @@
     editable(bdg.nameNode); bdg.nameNode.addEventListener("input", function () { bdg.fit(); });
     heroC.appendChild(bdg); mainC.appendChild(heroC);
     mainC.appendChild(editable(el("div", "c-banner k-satin", sh.title || "")));
-    mainC.appendChild(minis(sh.also, "c-also"));
     mainC.appendChild(editable(el("div", "c-fact", sh.fact || "")));
     mainC.appendChild(editable(el("div", "c-thanks", sh.thanks || "")));
     var foot = el("div", "c-foot"), footL = el("div", "c-foot-l");
@@ -675,7 +687,7 @@
       st.photo = url || "";
       if (!url) { if (photo) { photo.remove(); photo = null; } pi.value = ""; }
       else { if (!photo) { photo = el("img", "c-photo"); photo.alt = ""; sashC.insertBefore(photo, sashC.firstChild); } photo.src = url; }
-      prm.hidden = !url; save();
+      prm.hidden = !url; fitSash(); save();
     }
     // Crop to a centred square and shrink, so the photo stays small enough to keep between visits.
     pi.onchange = function () {
@@ -754,7 +766,7 @@
     function apply() {
       card.className = "card " + FORMATS[st.format][3];
       Object.keys(st.show).forEach(function (k) { if (!st.show[k]) card.classList.add("hide-" + k); });
-      card.classList.toggle("n4", ss.children.length > 3);
+      fitSash();
       var c = st.colors, th = c[4];
       var t = { ground: textOn(c[0], th), fill: textOn(c[1], th), band: textOn(c[2], th), alt: textOn(c[3], th), sash: textOn(c[5], th) };
       [["--k-ground", c[0]], ["--k-fill", c[1]], ["--k-band", c[2]], ["--k-alt", c[3]], ["--k-thread", th], ["--k-sash", c[5]],

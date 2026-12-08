@@ -241,6 +241,9 @@ def build(d, types):
     others = sorted((k for k in counts if k != top), key=lambda k: (-counts[k], order.index(k)))[:4]
     d["badges"] = [{"name": by_key[k]["name"], "icon": by_key[k]["icon"]} for k in others]
     d["icons"] = {t["icon"]: t["svg"] for t in types if t.get("svg")}
+    for w in d.get("wins") or []:  # a win with a type and no icon of its own wears the type's icon
+        if not w.get("icon") and w.get("type") in by_key:
+            w["icon"] = by_key[w["type"]]["icon"]
     d.setdefault("questions", QUESTIONS)
     sh = d.get("share")
     if sh is not None:
