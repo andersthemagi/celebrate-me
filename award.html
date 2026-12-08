@@ -223,7 +223,8 @@
     background-color: var(--k-fill); --i-a: var(--k-band); --i-f: #fff; --i-line: var(--k-thread); box-shadow: 0 0 0 .8cqw var(--k-thread); }
   .c-av:focus-visible { outline: .6cqw solid var(--k-band); outline-offset: 1.2cqw; }
   .c-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .c-av .icon, .c-av svg { width: 62%; height: 62%; }
+  .c-av > span { display: grid; place-items: center; width: 100%; height: 100%; }
+  .c-av svg { width: 60%; height: 60%; }
   .card.has-photo .c-av > span { display: none; }
   .card.hide-type:not(.has-photo) .c-av { display: none; }
   .c-who { display: grid; gap: 1.5cqw; justify-items: start; min-width: 0; }
@@ -233,19 +234,18 @@
   .c-type:empty { display: none; }
   .c-quote, .c-big { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; text-wrap: balance; }
   .c-quote { font-weight: 800; font-size: var(--q, 8cqw); line-height: 1.1; letter-spacing: -.015em; }
-  .c-quote::before { content: "\201C"; display: block; font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400; font-size: 2.4em; line-height: .62; height: .4em; margin-top: .16em; color: var(--k-band); }
+  .c-mark { display: block; flex: none; width: 1.25em; height: .82em; margin-bottom: .32em; color: var(--k-band); fill: currentColor; }
   .c-big { font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400; text-transform: uppercase; font-size: var(--q, 8cqw); line-height: 1.02; }
   .card.q .c-big, .card:not(.q) .c-quote, .card:not(.q) .c-banner { display: none; }
-  .c-banner { align-self: flex-start; max-width: 100%; padding: 1.7cqw 3cqw; border-radius: 1cqw; background-color: var(--k-band); color: var(--k-band-text);
+  .c-banner { align-self: flex-start; max-width: 100%; padding: 1.7cqw 3cqw; border-radius: 1cqw; box-sizing: border-box; background-color: var(--k-band); color: var(--k-band-text);
     font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400; text-transform: uppercase; font-size: 3.5cqw; line-height: 1.12; text-wrap: balance; }
   .c-fact { font-size: 2.9cqw; line-height: 1.35; font-weight: 400; }
   /* Numbers: big numerals in a row, the label small underneath. */
   .c-stats { display: flex; flex: none; }
   .c-stats:empty { display: none; }
-  .c-stat { flex: 1 1 0; min-width: 0; padding: 0 2.6cqw; border-left: .4cqw solid color-mix(in srgb, var(--k-text) 28%, transparent); display: grid; gap: .8cqw; align-content: start; font-size: 2.5cqw; line-height: 1.2; }
+  .c-stat { flex: 1 1 0; min-width: 0; padding: 0 2.6cqw; border-left: .4cqw solid color-mix(in srgb, var(--k-text) 28%, transparent); display: grid; grid-template-columns: minmax(0, 1fr); gap: .8cqw; align-content: start; font-size: 2.5cqw; line-height: 1.2; }
   .c-stat:first-child { padding-left: 0; border-left: 0; }
-  .c-stat b { font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400; font-size: calc(7.6cqw * var(--sf)); line-height: 1; white-space: nowrap; }
-  .c-stat b.mid { font-size: calc(6.4cqw * var(--sf)); } .c-stat b.long { font-size: calc(5.2cqw * var(--sf)); } .c-stat b.xlong { font-size: calc(4cqw * var(--sf)); }
+  .c-stat b { font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400; font-size: calc(7.6cqw * var(--sf) * var(--nf, 1)); line-height: 1; white-space: nowrap; }
   .c-thanks { font-size: 3.2cqw; line-height: 1.3; font-weight: 700; text-wrap: balance; }
   .c-thanks:empty, .c-fact:empty { display: none; }
   .c-chips { display: flex; flex-wrap: wrap; gap: 1.4cqw; flex: none; }
@@ -266,7 +266,7 @@
   .card.f-story::before { top: -10cqw; }
   .card.f-story .c-tag { font-size: 6.2cqw; } .card.f-story .c-type { font-size: 3.1cqw; }
   .card.f-story .c-banner { font-size: 4.4cqw; padding: 2.2cqw 3.6cqw; }
-  .card.f-story .c-fact, .card.f-story .c-thanks { font-size: 3.9cqw; }
+  .card.f-story .c-fact, .card.f-story .c-thanks { font-size: 3.6cqw; }
   .card.f-story .c-stat { font-size: 3cqw; } .card.f-story .c-chip { font-size: 2.9cqw; } .card.f-story .c-chip .icon, .card.f-story .c-chip svg { width: 4.2cqw; height: 4.2cqw; }
   .card.f-story .c-foot { font-size: 2.5cqw; }
   .card.f-square { aspect-ratio: 1; padding: 6cqw 6.4cqw 4.6cqw; gap: 2.4cqw; --av: 15cqw; --sf: .86; }
@@ -412,32 +412,32 @@
   // Badge icons: 64x64, flat fills with a navy outline, like embroidered patch art.
   // f = light fill, a = accent fill, s = outline (set by CSS custom properties).
   var ICONS = {
-    teach: '<rect x="5" y="12" width="36" height="26" rx="3" class="f"/><path d="M12 21h16M12 29h22" class="l"/><path d="M13 38l-4 14M33 38l4 14" class="l"/><circle cx="52" cy="24" r="6" class="a"/><path d="M42 56c0-11 4-18 10-18s10 7 10 18z" class="a"/><path d="M46 43l-7-8" class="l"/>',
-    globe: '<circle cx="32" cy="32" r="22" class="a"/><path d="M10 32h44M32 10c-9 8-9 36 0 44M32 10c9 8 9 36 0 44M14 21h36M14 43h36" class="l"/>',
-    build: '<path d="M14 50l22-22" class="l w"/><path d="M30 14l20 20-8 8-20-20z" class="a"/><path d="M38 10l16 16" class="l"/>',
+    teach: '<path d="M12 40l-4 16M30 40l4 16" class="l w"/><rect x="3" y="8" width="38" height="32" rx="4" class="f"/><path d="M11 19h16M11 29h22" class="l"/><circle cx="50" cy="25" r="8" class="a"/><path d="M38 58c0-12 5-19 12-19s12 7 12 19z" class="a"/>',
+    globe: '<circle cx="32" cy="32" r="24" class="a"/><path d="M8 32h48M32 8c-10 9-10 39 0 48M32 8c10 9 10 39 0 48M13 20h38M13 44h38" class="l"/>',
+    build: '<path d="M8 56l26-26" class="l w"/><path d="M30 8l26 26-10 10-26-26z" class="a"/>',
     write: '<path d="M14 50l4-14 26-26 10 10-26 26z" class="a"/><path d="M14 50l14-4M40 14l10 10" class="l"/>',
     idea: '<path d="M32 8a16 16 0 0 0-10 28c3 3 4 6 4 9h12c0-3 1-6 4-9A16 16 0 0 0 32 8z" class="a"/><path d="M26 51h12M28 57h8" class="l"/>',
     people: '<circle cx="22" cy="22" r="8" class="a"/><circle cx="42" cy="22" r="8" class="f"/><path d="M8 52c0-10 6-16 14-16s14 6 14 16zM30 52c1-9 6-16 12-16 8 0 14 6 14 16z" class="a"/>',
     heart: '<path d="M32 54S10 40 10 24a11 11 0 0 1 22-4 11 11 0 0 1 22 4c0 16-22 30-22 30z" class="a"/>',
-    sprout: '<path d="M32 56V30" class="l"/><path d="M32 34c-14 0-20-8-20-18 12 0 20 6 20 18zM32 30c0-12 8-18 20-18 0 10-6 18-20 18z" class="a"/><path d="M18 56h28" class="l"/>',
-    compass: '<circle cx="32" cy="32" r="22" class="f"/><path d="M32 14l7 18-7 18-7-18z" class="a"/><circle cx="32" cy="32" r="3" class="l"/>',
+    sprout: '<path d="M32 56V30" class="l w"/><path d="M32 34c-14 0-20-8-20-18 12 0 20 6 20 18zM32 30c0-12 8-18 20-18 0 10-6 18-20 18z" class="a"/><path d="M16 56h32" class="l w"/>',
+    compass: '<circle cx="32" cy="32" r="24" class="f"/><path d="M42 22l-5 15-15 5 5-15z" class="a"/><circle cx="32" cy="32" r="2.5" class="f"/>',
     rocket: '<path d="M32 8c10 8 12 20 8 34H24c-4-14-2-26 8-34z" class="a"/><circle cx="32" cy="26" r="5" class="f"/><path d="M24 42l-8 8 10-2M40 42l8 8-10-2M28 50l4 8 4-8" class="l"/>',
-    book: '<path d="M8 14c8-2 16 0 24 4v34c-8-4-16-6-24-4z" class="a"/><path d="M56 14c-8-2-16 0-24 4v34c8-4 16-6 24-4z" class="f"/>',
+    book: '<path d="M6 12c9-2 18 0 26 5v35c-8-5-17-7-26-5z" class="a"/><path d="M58 12c-9-2-18 0-26 5v35c8-5 17-7 26-5z" class="a"/><path d="M13 23c5-.6 9 .2 13 2M13 33c5-.6 9 .2 13 2M51 23c-5-.6-9 .2-13 2M51 33c-5-.6-9 .2-13 2" class="l" style="stroke:var(--i-f,#fff)"/>',
     mountain: '<path d="M4 54l20-32 10 14 8-10 18 28z" class="a"/><path d="M24 22l-6 10h12z" class="f"/><path d="M42 14v12M42 14l8 3-8 3" class="l"/>',
     plane: '<path d="M8 36l48-20-12 34-10-12-10 6 2-12z" class="a"/><path d="M34 38l22-22" class="l"/>',
     home: '<path d="M10 30L32 12l22 18v24H10z" class="a"/><rect x="26" y="38" width="12" height="16" class="f"/>',
     code: '<path d="M22 18L8 32l14 14M42 18l14 14-14 14M36 12l-8 40" class="l w"/>',
-    flag: '<path d="M16 56V8" class="l"/><path d="M16 10h32l-8 10 8 10H16z" class="a"/>',
+    flag: '<path d="M14 58V6" class="l w"/><path d="M14 9h40l-10 13 10 13H14z" class="a"/>',
     star: '<path d="M32 6l8 17 18 2-13 12 4 18-17-9-17 9 4-18L6 25l18-2z" class="a"/>',
-    music: '<path d="M24 46V16l26-6v30" class="l"/><circle cx="18" cy="46" r="7" class="a"/><circle cx="44" cy="40" r="7" class="a"/>',
+    music: '<path d="M24 46V15l27-7v32" class="l w"/><circle cx="18" cy="46" r="7" class="a"/><circle cx="44" cy="40" r="7" class="a"/>',
     camera: '<rect x="8" y="20" width="48" height="32" rx="4" class="a"/><circle cx="32" cy="36" r="9" class="f"/><path d="M22 20l4-6h12l4 6" class="l"/>',
     leaf: '<path d="M12 52C12 26 28 12 54 10c0 26-16 42-42 42z" class="a"/><path d="M12 52L40 24" class="l"/>',
-    mic: '<rect x="23" y="6" width="18" height="32" rx="9" class="a"/><path d="M14 30c0 10 8 16 18 16s18-6 18-16M32 46v10M22 57h20" class="l"/>',
+    mic: '<rect x="23" y="6" width="18" height="32" rx="9" class="a"/><path d="M13 30c0 10 8 17 19 17s19-7 19-17M32 47v10M21 58h22" class="l w"/>',
     clipboard: '<rect x="12" y="12" width="40" height="46" rx="4" class="f"/><rect x="23" y="6" width="18" height="11" rx="3" class="a"/><path d="M20 31l4 4 7-8M37 31h9M20 45l4 4 7-8M37 45h9" class="l"/>',
     wrench: '<path d="M43 7a13 13 0 0 0-9 18L9 50l5 5 25-25a13 13 0 0 0 18-9l-9 5-6-6z" class="a"/>',
-    medal: '<path d="M20 6l12 18L44 6" class="l w"/><circle cx="32" cy="40" r="17" class="a"/><path d="M32 30l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" class="f"/>',
+    medal: '<path d="M18 4l14 20L46 4" class="l w"/><circle cx="32" cy="41" r="19" class="a"/><path d="M32 29l4 8 8 1-6 6 1 8-7-4-7 4 1-8-6-6 8-1z" class="f"/>',
     anchor: '<circle cx="32" cy="12" r="6" class="f"/><path d="M32 18v38M21 28h22" class="l w"/><path d="M10 38c2 12 12 18 22 18s20-6 22-18" class="l w"/>',
-    megaphone: '<path d="M8 26h10l28-14v40L18 38H8z" class="a"/><path d="M18 38l4 17h8l-3-14M53 24c3 4 3 12 0 16" class="l"/>'
+    megaphone: '<path d="M8 26h10l28-14v40L18 38H8z" class="a"/><path d="M18 38l4 17h8l-3-14" class="l"/><path d="M53 23c4 5 4 13 0 18" class="l w"/>'
   };
   // Custom badges: build.py passes the drawings from types.json.
   Object.keys(d.icons || {}).forEach(function (k) { ICONS[k] = d.icons[k]; });
@@ -640,19 +640,40 @@
     who.appendChild(editable(el("div", "c-tag", sh.tag || sh.kicker || "")));
     who.appendChild(editable(el("div", "c-type", sh.type || "")));
     head.appendChild(av); head.appendChild(who); card.appendChild(head);
-    var qt = editable(el("div", "c-quote", sh.quote || "")), big = editable(el("div", "c-big", sh.title || ""));
+    var qt = el("div", "c-quote"), qtext = editable(el("div", null, sh.quote || "")), big = editable(el("div", "c-big", sh.title || ""));
+    qt.innerHTML = '<svg class="c-mark" viewBox="0 0 58 38" aria-hidden="true"><path id="qm" d="M0 25C0 12 8 3 23 0l2 6c-7 2-10 6-11 9a12 12 0 1 1-14 10z"/><use href="#qm" x="32"/></svg>';
+    qt.appendChild(qtext);
     // Start from a size that suits the length, then step down until the line fits its room.
     function fitBig() {
       var n = quoted() ? qt : big, len = n.textContent.length, wide = st.format === "wide";
       var q = (len <= 45 ? 13 : len <= 75 ? 10.5 : len <= 110 ? 8.6 : len <= 150 ? 7.2 : 6.2) * (wide ? .6 : st.format === "square" ? .86 : st.format === "story" ? 1.15 : 1);
       for (var i = 0; i < 26; i++, q *= .95) { card.style.setProperty("--q", q.toFixed(2) + "cqw"); if (n.scrollHeight <= n.clientHeight + 1 && n.scrollWidth <= n.clientWidth + 1) break; }
     }
-    qt.addEventListener("input", fitBig); big.addEventListener("input", fitBig);
+    qtext.addEventListener("input", fitBig); big.addEventListener("input", fitBig);
     card.appendChild(qt); card.appendChild(big);
-    card.appendChild(editable(el("div", "c-banner", sh.title || "")));
+    var banner = editable(el("div", "c-banner", sh.title || ""));
+    // A wrapped line leaves its box full width; pull the box in to the text.
+    function hug() {
+      banner.style.width = "";
+      var r = document.createRange(); r.selectNodeContents(banner);
+      var w = r.getBoundingClientRect().width, cs = getComputedStyle(banner), cw = card.getBoundingClientRect().width;
+      if (w && cw) banner.style.width = ((w + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 1) / cw * 100).toFixed(2) + "cqw";
+    }
+    banner.addEventListener("input", hug);
+    // One numeral size for the whole row: the largest at which the longest value still fits its cell.
+    function fitStats() {
+      var bs = [].slice.call(ss.querySelectorAll("b")), nf = 1;
+      if (!bs.length) return;
+      for (var i = 0; i < 16; i++) {
+        ss.style.setProperty("--nf", nf.toFixed(3));
+        if (bs.every(function (b) { return b.scrollWidth <= b.clientWidth + 1; })) break;
+        nf *= .93;
+      }
+    }
+    card.appendChild(banner);
     card.appendChild(editable(el("div", "c-fact", sh.fact || "")));
-    var ss = el("div", "c-stats");
-    stats.forEach(function (n) { var c = el("div", "c-stat"); c.appendChild(editable(el("b", sizeOf(n.value), n.value))); c.appendChild(editable(el("span", null, n.label))); ss.appendChild(c); });
+    var ss = el("div", "c-stats"); ss.addEventListener("input", fitStats);
+    stats.forEach(function (n) { var c = el("div", "c-stat"); c.appendChild(editable(el("b", null, n.value))); c.appendChild(editable(el("span", null, n.label))); ss.appendChild(c); });
     card.appendChild(ss);
     card.appendChild(editable(el("div", "c-thanks", sh.thanks || "")));
     var chips = el("div", "c-chips");
@@ -770,13 +791,13 @@
       var worst = Math.min(ratio(rgb(t.ground), rgb(c[0])), worstOn(t.fill, c[1]), worstOn(t.band, c[2]), worstOn(t.alt, c[3]));
       contrast.textContent = (worst >= 4.5 ? L.contrastOk : L.contrastBad).replace("{r}", (Math.floor(worst * 10) / 10).toFixed(1));
       contrast.className = "contrast" + (worst >= 4.5 ? "" : " bad");
-      fitBig();
+      hug(); fitStats(); fitBig();
       save();
     }
     if (!st.photo && sh.photo && !st.noPhoto) st.photo = sh.photo;
     setPhoto(st.photo);
     apply();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBig);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { hug(); fitStats(); fitBig(); });
 
     function download() {
       if (!window.htmlToImage) { alert(L.noLib); return; }
