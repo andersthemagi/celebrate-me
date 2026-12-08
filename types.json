@@ -1,0 +1,14 @@
+[
+  { "key": "teacher", "name": "The Teacher", "icon": "teach", "counts": "talks, workshops, guides, questions answered" },
+  { "key": "builder", "name": "The Builder", "icon": "build", "counts": "things made, shipped or launched" },
+  { "key": "writer", "name": "The Writer", "icon": "write", "counts": "posts, articles, newsletters, chapters" },
+  { "key": "connector", "name": "The Connector", "icon": "people", "counts": "introductions, new people met, events organised" },
+  { "key": "learner", "name": "The Learner", "icon": "book", "counts": "courses, first-time skills, new tools tried" },
+  { "key": "starter", "name": "The Starter", "icon": "rocket", "counts": "projects, businesses, jobs or habits begun" },
+  { "key": "finisher", "name": "The Finisher", "icon": "flag", "counts": "things completed, closed or delivered" },
+  { "key": "globetrotter", "name": "The Globetrotter", "icon": "plane", "counts": "trips, new cities, a move" },
+  { "key": "climber", "name": "The Climber", "icon": "mountain", "counts": "hard physical or personal challenges done" },
+  { "key": "helper", "name": "The Helper", "icon": "heart", "counts": "favours, volunteering, care for others" },
+  { "key": "explorer", "name": "The Explorer", "icon": "compass", "counts": "new things tried that fit no other type" },
+  { "key": "artist", "name": "The Artist", "icon": "music", "counts": "music, photos, drawings, crafts" }
+]

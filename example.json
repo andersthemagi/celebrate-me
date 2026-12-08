@@ -1,0 +1,135 @@
+{
+  "name": "Sam",
+  "lang": "en",
+  "span": "year",
+  "period": "1 January to 8 December 2026",
+  "award": {
+    "title": "Award for finishing a first half marathon",
+    "for": "In August you ran 5 km without stopping for the first time. Three months later you finished 21 km, the longest effort in this year's records.",
+    "date": "2026-11-10"
+  },
+  "type": {
+    "line": "You kept picking something harder than the last thing, and finishing it."
+  },
+  "numbers": [
+    {
+      "value": "21 km",
+      "label": "run in one morning"
+    },
+    {
+      "value": "Berlin",
+      "label": "moved to"
+    },
+    {
+      "value": "B1",
+      "label": "German exam passed"
+    }
+  ],
+  "wins": [
+    {
+      "date": "2026-01-12",
+      "kind": "learning",
+      "type": "learner",
+      "icon": "book",
+      "text": "Started evening German classes.",
+      "source": "Calendar: German A2, first class; Email, 12 Jan"
+    },
+    {
+      "date": "2026-05-20",
+      "kind": "learning",
+      "type": "climber",
+      "text": "Passed the B1 German exam.",
+      "source": "Email, 20 May: \"You have passed\""
+    },
+    {
+      "date": "2026-06-02",
+      "kind": "life",
+      "type": "globetrotter",
+      "icon": "plane",
+      "text": "Moved from Lisbon to Berlin.",
+      "source": "Calendar: Flight LIS to BER; Notes, 2 Jun",
+      "context": {
+        "text": "You moved to a new country to live there, which puts you among the people this figure counts.",
+        "quote": "In 2024, the number of international migrants worldwide was 304 million",
+        "publisher": "German Federal Statistical Office (Destatis), citing UN DESA",
+        "year": "2025",
+        "url": "https://www.destatis.de/EN/Themes/Countries-Regions/International-Statistics/Data-Topic/Population-Labour-Social-Issues/DemographyMigration/Migrants.html"
+      }
+    },
+    {
+      "date": "2026-06-28",
+      "kind": "life",
+      "type": "globetrotter",
+      "text": "Signed the lease on a flat in Neukölln.",
+      "source": "Email, 28 Jun: signed lease attached"
+    },
+    {
+      "date": "2026-08-16",
+      "kind": "life",
+      "type": "climber",
+      "text": "Ran 5 km without stopping for the first time.",
+      "source": "Notes, 16 Aug: \"5k, no walking\""
+    },
+    {
+      "date": "2026-09-01",
+      "kind": "work",
+      "type": "starter",
+      "icon": "rocket",
+      "text": "Started a new job.",
+      "source": "Calendar: First day; Email, 1 Sep"
+    },
+    {
+      "date": "2026-11-10",
+      "kind": "life",
+      "type": "climber",
+      "icon": "mountain",
+      "award": true,
+      "text": "Finished a half marathon in Berlin in 2:14.",
+      "source": "Calendar: Half marathon, Berlin; Notes, 10 Nov"
+    }
+  ],
+  "patterns": [
+    {
+      "text": "The distance you could cover grew all year, from a first 5 km in August to 21 km in November. In your own words: \"A year ago I couldn't run to the bakery.\"",
+      "evidence": [
+        "\"5k, no walking\", 16 Aug (Notes)",
+        "Half marathon, Berlin, 10 Nov (Calendar)",
+        "\"Finished in 2:14. A year ago I couldn't run to the bakery.\" 10 Nov (Notes)"
+      ]
+    }
+  ],
+  "readings": [
+    {
+      "win": "The half marathon",
+      "took": "Three months of runs between a first 5 km and 21 km.",
+      "says": "You measure yourself against where you were, not against anyone else."
+    },
+    {
+      "win": "Moving to Berlin",
+      "took": "Leaving the familiar and learning the language before you landed.",
+      "says": "You prepare for a leap, then take it."
+    }
+  ],
+  "share": {
+    "tag": "Sam's 2026",
+    "title": "Moved to Berlin and ran a half marathon",
+    "stats": [
+      {
+        "value": "21 km",
+        "label": "run in one morning"
+      },
+      {
+        "value": "Berlin",
+        "label": "moved to"
+      },
+      {
+        "value": "B1",
+        "label": "German exam passed"
+      }
+    ],
+    "fact": "",
+    "thanks": "With thanks to Mira and the Tuesday run club",
+    "footer": "Made with AI from my own records",
+    "alt": "A merit badge card: Sam's 2026, The Climber. Moved to Berlin and ran a half marathon. With thanks to Mira and the Tuesday run club."
+  }
+}
