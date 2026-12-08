@@ -138,6 +138,7 @@
   .studio > * { min-width: 0; }
   @media (min-width: 860px) { .studio { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 32px; align-items: start; } .card-wrap { position: sticky; top: 24px; } }
   .card-wrap { width: min(420px, 100%); container-type: inline-size; justify-self: center; border-radius: 14px; box-shadow: var(--lift); }
+  .card-wrap.exporting { position: fixed; left: -300vw; top: 0; max-width: none; box-shadow: none; }
   /* The card is a poster: flat colour, one big line in the person's own words, a face, then the proof. */
   .card {
     --k-ground: #cfe0ee; --k-fill: #f2b632; --k-band: #a93322; --k-alt: #27693f; --k-thread: #24324a; --k-sash: #fbf6ea;
@@ -176,7 +177,7 @@
   /* Numbers: big numerals in a row, the label small underneath. */
   .c-stats { display: flex; flex: none; }
   .c-stats:empty { display: none; }
-  .c-stat { flex: 1 1 0; min-width: 0; padding: 0 2.6cqw; border-left: .4cqw solid color-mix(in srgb, var(--k-text) 28%, transparent); display: grid; grid-template-columns: minmax(0, 1fr); gap: .8cqw; align-content: start; font-size: 2.5cqw; line-height: 1.2; }
+  .c-stat { flex: 1 1 0; min-width: 0; padding: 0 2.2cqw; border-left: .4cqw solid color-mix(in srgb, var(--k-text) 28%, transparent); display: grid; grid-template-columns: minmax(0, 1fr); gap: .8cqw; align-content: start; font-size: 2.4cqw; line-height: 1.2; text-wrap: balance; }
   .c-stat:first-child { padding-left: 0; border-left: 0; }
   .c-stat b { font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400; font-size: calc(7.6cqw * var(--sf) * var(--nf, 1)); line-height: 1; white-space: nowrap; }
   .c-thanks { font-size: 3.2cqw; line-height: 1.3; font-weight: 700; text-wrap: balance; }
@@ -246,6 +247,7 @@
   .swatch { width: 40px; height: 40px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; box-shadow: 0 0 0 1.5px var(--edge); transition: transform .15s cubic-bezier(.16, 1, .3, 1); }
   .swatch:hover { transform: scale(1.06); }
   .swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5.5px var(--paper-ink); }
+  .alt-text { width: 100%; font-size: 14px; line-height: 1.5; color: var(--paper-muted); }
   .contrast { font-size: 14px; color: var(--paper-muted); width: 100%; }
   .contrast.bad { color: var(--bad); font-weight: 700; }
   .actions { display: flex; gap: 12px; flex-wrap: wrap; padding-top: 4px; }
@@ -341,7 +343,7 @@
     format: "Format", style: "Colours", font: "Lettering", icon: "Icon", lead: "Badge top line", show: "Show", photo: "Your photo", logo: "Your logo", remove: "Remove",
     cBg: "Background", cFill: "Shape", cBand: "Banner", cAlt: "Type label", cThread: "Ink", cSash: "Tags",
     sTag: "Name tag", sType: "Type", sTitle: "Banner", sStats: "Numbers", sFact: "Fact", sThanks: "Thanks", sSash: "Corner shape", sFoot: "Footer", sCredit: "Link", sAlso: "Other badges", sQuote: "Quote",
-    download: "Download image", working: "Making the image…", reset: "Reset", contrastOk: "Lowest text contrast {r}:1, readable.",
+    altH: "Alt text for your post", copyAlt: "Copy alt text", copied: "Copied", download: "Download image", working: "Making the image…", reset: "Reset", contrastOk: "Lowest text contrast {r}:1, readable.",
     contrastBad: "Lowest text contrast {r}:1. Below 4.5:1 is hard to read; pick darker or lighter colours.",
     footAi: "An AI made this page. Every win above comes from your own records or from what you said, and each figure links to its source.",
     footHealth: "This page is a reflection exercise. It is not therapy, a diagnosis or health advice, and it cannot replace care from a qualified health professional. If you are struggling, talk to someone you trust or a professional.",
@@ -679,6 +681,15 @@
     li.onchange = function () { var file = li.files && li.files[0]; if (!file) return; var rd = new FileReader(); rd.onload = function () { if (!logo) { logo = el("img", "c-logo"); logo.alt = ""; foot.appendChild(logo); } logo.src = rd.result; }; rd.readAsDataURL(file); };
     fLogo.appendChild(li);
 
+    if (sh.alt) {
+      var fAlt = fs(L.altH), altP = el("p", "alt-text", sh.alt);
+      var cp = smallBtn(L.copyAlt, function () {
+        var ok = function () { cp.textContent = L.copied; setTimeout(function () { cp.textContent = L.copyAlt; }, 1600); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(sh.alt).then(ok, function () {});
+        else { var rg = document.createRange(); rg.selectNodeContents(altP); var sl = getSelection(); sl.removeAllRanges(); sl.addRange(rg); try { document.execCommand("copy"); ok(); } catch (e) {} }
+      });
+      fAlt.appendChild(altP); fAlt.appendChild(cp);
+    }
     var acts = el("div", "actions");
     var dl = el("button", "btn primary", L.download); dl.type = "button"; dl.onclick = download;
     var rsb = el("button", "btn", L.reset); rsb.type = "button";
@@ -713,21 +724,48 @@
       var worst = Math.min(ratio(rgb(t.ground), rgb(c[0])), worstOn(t.fill, c[1]), worstOn(t.band, c[2]), worstOn(t.alt, c[3]));
       contrast.textContent = (worst >= 4.5 ? L.contrastOk : L.contrastBad).replace("{r}", (Math.floor(worst * 10) / 10).toFixed(1));
       contrast.className = "contrast" + (worst >= 4.5 ? "" : " bad");
-      hug(); fitStats(); fitBig();
+      refit();
       save();
     }
     if (!st.photo && sh.photo && !st.noPhoto) st.photo = sh.photo;
     setPhoto(st.photo);
     apply();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { hug(); fitStats(); fitBig(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
 
+    function refit() { hug(); fitStats(); fitBig(); }
+    // The image library lays the text out again and can break a line one word earlier or later than the page did.
+    // Before drawing, each wrapped line is fixed as its own unbreakable line, so the file keeps the breaks you saw.
+    function freeze() {
+      var done = [];
+      [].forEach.call(card.querySelectorAll("[contenteditable]"), function (n) {
+        if (n.children.length || !n.firstChild || !n.offsetParent) return;
+        var text = n.textContent, tn = n.firstChild, rg = document.createRange(), lines = [], top = null, re = /\S+/g, m;
+        while ((m = re.exec(text))) {
+          rg.setStart(tn, m.index); rg.setEnd(tn, m.index + m[0].length);
+          var t = Math.round(rg.getBoundingClientRect().top);
+          if (top === null || Math.abs(t - top) > 2) { lines.push(m[0]); top = t; } else lines[lines.length - 1] += " " + m[0];
+        }
+        if (lines.length < 2) return;
+        n.textContent = "";
+        lines.forEach(function (l) { var sp = el("span", null, l); sp.style.cssText = "display:block;white-space:nowrap"; n.appendChild(sp); });
+        done.push([n, text]);
+      });
+      return done;
+    }
+    // The image is drawn from the card laid out at its real pixel size, off screen, so the file matches
+    // what the lettering measures at that size and not a scaled-up copy of the small preview.
     function download() {
       if (!window.htmlToImage) { alert(L.noLib); return; }
-      var fmt = FORMATS[st.format], w = fmt[1], h = fmt[2], pr = w / card.offsetWidth;
+      var fmt = FORMATS[st.format], w = fmt[1], h = fmt[2];
       dl.disabled = true; dl.textContent = L.working;
-      window.htmlToImage.toPng(card, { pixelRatio: pr, canvasWidth: card.offsetWidth, canvasHeight: card.offsetWidth * h / w, style: { borderRadius: "0" } }).then(function (url) {
+      var hold = el("div"); hold.style.cssText = "width:" + wrap.offsetWidth + "px;height:" + wrap.offsetHeight + "px;justify-self:center";
+      wrap.parentNode.insertBefore(hold, wrap);
+      wrap.classList.add("exporting"); wrap.style.width = w + "px"; refit();
+      var frozen = freeze();
+      function restore() { frozen.forEach(function (f) { f[0].textContent = f[1]; }); wrap.classList.remove("exporting"); wrap.style.width = ""; hold.remove(); refit(); dl.disabled = false; dl.textContent = L.download; }
+      window.htmlToImage.toPng(card, { pixelRatio: 1, width: w, height: h, style: { borderRadius: "0" } }).then(function (url) {
         var a = document.createElement("a"); a.href = url; a.download = "celebrate-" + st.format + ".png"; document.body.appendChild(a); a.click(); a.remove();
-      }).catch(function () { alert(L.noLib); }).then(function () { dl.disabled = false; dl.textContent = L.download; });
+      }).catch(function () { alert(L.noLib); }).then(restore);
     }
   }
 })();
