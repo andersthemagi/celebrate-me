@@ -141,8 +141,9 @@ in brackets point to `EVIDENCE.md`; you do not need to read it.
   exactly one has `"award": true`.
 - Optional per win: `type`, `context`, and `icon` (a key from `--types`).
 - `numbers` (0 to 4) and `share.stats` (0 to 4): the label says what was
-  done. A count of one is not a number: drop it, or make the thing itself
-  the value (`"Berlin"`, label `"moved to"`).
+  done. Every value is a figure with a digit in it (`"21 km"`, `"2:14"`,
+  `"B1"`). A name is not a number and a count of one is not worth a cell:
+  drop it. One strong number beats three padded ones.
 - Another language: set `lang`, write everything in it, and add `labels`
   with a translation of each key printed by `python3 build.py --labels`,
   plus `share.footer`.

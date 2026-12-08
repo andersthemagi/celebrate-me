@@ -163,7 +163,9 @@ def check(d, types, icon_keys):
     for where, items in (("numbers", d.get("numbers") or []), ("share.stats", (d.get("share") or {}).get("stats") or [])):
         for i, n in enumerate(items, 1):
             if str(n.get("value", "")).strip() in ("1", "one", "uno", "una"):
-                warn.append(f"{where}[{i}]: a count of one is not a number. Drop it, or put the thing itself as the value (\"Berlin\", label \"moved to\")")
+                warn.append(f"{where}[{i}]: a count of one is not a number. Drop it")
+            elif not re.search(r"\d", str(n.get("value", ""))):
+                err.append(f"{where}[{i}]: '{n.get('value')}' is a name, not a number. Every value needs a figure in it (\"21 km\", \"2:14\"); drop this one or use a figure from the records")
             if re.search(r"\b(wins?|entries|items|things|logros|cosas) (logged|counted|recorded|found|registrad[oa]s)\b", str(n.get("label", "")), re.I):
                 warn.append(f"{where}[{i}]: '{n.get('label')}' counts records, not something done. Name the thing done instead")
     for name, most in (("numbers", 4), ("patterns", 3), ("readings", 3)):
@@ -181,9 +183,9 @@ def check(d, types, icon_keys):
     if d.get("lang", "en") != "en" and not d.get("labels"):
         warn.append("lang is not 'en' but 'labels' is missing, so page labels stay in English")
     if d.get("lang", "en") != "en":
-        for k in ("youWere", "cardLead"):
+        for k in ("youWere", "cardLead", "also", "earned", "makeYours"):
             if k not in (d.get("labels") or {}):
-                warn.append(f"labels.{k} is missing, so the badge lettering stays in English")
+                warn.append(f"labels.{k} is missing, so that text stays in English")
         if d.get("share") is not None and not d["share"].get("footer"):
             warn.append("share.footer is empty: say in the page's language that AI made the card")
 

@@ -69,9 +69,9 @@
 
   .hero { margin-top: clamp(48px, 11vw, 88px); }
   .type { display: grid; gap: 6px; }
-  .type .lead { font-weight: 800; font-size: clamp(19px, 4.6vw, 26px); line-height: 1.2; letter-spacing: -.01em; }
+  .type .lead { font-weight: 800; font-size: clamp(19px, 4.6vw, 26px); line-height: 1.2; letter-spacing: -.01em; word-spacing: .1em; }
   .type .name { font-family: "Bowlby One", sans-serif; text-transform: uppercase; font-size: var(--name, clamp(48px, 15.5vw, 104px)); line-height: .96; text-wrap: balance; }
-  .type-line { max-width: 34ch; margin-top: 24px; font-size: clamp(18px, 4.4vw, 21px); line-height: 1.45; text-wrap: pretty; }
+  .type-line { max-width: 44ch; margin-top: 24px; font-size: clamp(18px, 4.4vw, 21px); line-height: 1.45; text-wrap: pretty; }
   .also { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 24px; }
   .also-h { font-size: 15px; font-weight: 700; margin-right: 4px; }
   .chip { display: inline-flex; align-items: center; gap: 7px; padding: 4px 14px 4px 5px; border-radius: 99px; background-color: var(--cream); color: #1d2840; font-size: 15px; font-weight: 700; line-height: 1; }
@@ -98,7 +98,7 @@
   .numbers { display: flex; margin: 40px 0 0; padding: 0; list-style: none; }
   .num { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; align-content: start; padding: 2px clamp(12px, 3.4vw, 28px); border-left: 2px solid var(--line); font-size: clamp(13px, 3.3vw, 15px); line-height: 1.3; color: var(--muted); }
   .num:first-child { padding-left: 0; border-left: 0; }
-  .num b { font-family: "Bowlby One", sans-serif; font-weight: 400; font-size: calc(clamp(34px, 9.6vw, 64px) * var(--nf, 1)); line-height: 1; white-space: nowrap; color: var(--ink); }
+  .num b { font-family: "Bowlby One", sans-serif; font-weight: 400; font-size: calc(clamp(34px, 9.6vw, 64px) * var(--nf, 1)); line-height: 1; white-space: nowrap; word-spacing: -.14em; color: var(--ink); }
 
   /* Wins on a line, each with its icon round. */
   ol.wins { list-style: none; margin: 0; padding: 0; }
@@ -162,7 +162,7 @@
   .card.has-photo .c-av > span { display: none; }
   .card.hide-type:not(.has-photo) .c-av { display: none; }
   .c-who { display: grid; gap: 1.5cqw; justify-items: start; min-width: 0; }
-  .c-tag { font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400; font-size: 5.2cqw; line-height: 1.05; }
+  .c-tag { font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400; font-size: 5.2cqw; line-height: 1.05; text-wrap: balance; }
   .c-type { display: inline-flex; align-items: center; gap: 1.2cqw; padding: .9cqw 2.4cqw; border-radius: 99cqw; background-color: var(--k-alt); color: var(--k-alt-text);
     font-size: 2.6cqw; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; line-height: 1.1; }
   .c-type:empty { display: none; }
@@ -179,7 +179,7 @@
   .c-stats:empty { display: none; }
   .c-stat { flex: 1 1 0; min-width: 0; padding: 0 2.2cqw; border-left: .4cqw solid color-mix(in srgb, var(--k-text) 28%, transparent); display: grid; grid-template-columns: minmax(0, 1fr); gap: .8cqw; align-content: start; font-size: 2.4cqw; line-height: 1.2; text-wrap: balance; }
   .c-stat:first-child { padding-left: 0; border-left: 0; }
-  .c-stat b { font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400; font-size: calc(7.6cqw * var(--sf) * var(--nf, 1)); line-height: 1; white-space: nowrap; }
+  .c-stat b { font-family: var(--k-display, "Bowlby One"), sans-serif; font-weight: 400; font-size: calc(7.6cqw * var(--sf) * var(--nf, 1)); line-height: 1; white-space: nowrap; word-spacing: -.14em; }
   .c-thanks { font-size: 3.2cqw; line-height: 1.3; font-weight: 700; text-wrap: balance; }
   .c-thanks:empty, .c-fact:empty { display: none; }
   .c-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4cqw; flex: none; }
@@ -199,7 +199,7 @@
   .card.hide-foot .c-foot-text, .card.hide-credit .c-repo, .card.hide-also .c-chips, .card.hide-tag .c-tag { display: none; }
 
   /* Story: phones cover the top and bottom of a story, so the padding there is deep. */
-  .card.f-story { aspect-ratio: 9 / 16; padding: 25cqw 8cqw 15cqw; gap: 4.6cqw; --av: 24cqw; }
+  .card.f-story { aspect-ratio: 9 / 16; padding: 25cqw 8cqw 24cqw; gap: 4.6cqw; --av: 24cqw; }
   .card.f-story::before { top: -10cqw; }
   .card.f-story .c-tag { font-size: 6.2cqw; } .card.f-story .c-type { font-size: 3.1cqw; }
   .card.f-story .c-banner { font-size: 4.4cqw; padding: 2.2cqw 3.6cqw; }
@@ -341,7 +341,7 @@
     patterns: "Patterns in your records", youSaid: "You said",
     readings: "What it might say about you", readingsNote: "A reading, not a verdict. Keep what fits.",
     took: "What it took", says: "What it might say",
-    questions: "Two questions for you", also: "Also earned", credit: "Presented by Andrés of Red Mage", makeYours: "Make yours: github.com/{repo}", shareH: "Your card",
+    questions: "Two questions for you", also: "Also earned", earned: "Earned", credit: "Presented by Andrés of Red Mage", makeYours: "Make yours: github.com/{repo}", shareH: "Your card",
     shareIntro: "Optional. Add your photo, change the format, colours, icon and lettering, or click any text on the card to edit it. Nothing is posted for you.",
     format: "Format", style: "Colours", font: "Lettering", icon: "Icon", lead: "Badge top line", show: "Show", photo: "Your photo", logo: "Your logo", remove: "Remove",
     cBg: "Background", cFill: "Shape", cBand: "Banner", cAlt: "Type label", cThread: "Ink", cSash: "Tags",
@@ -442,7 +442,7 @@
     hero.appendChild(h1);
     hero.appendChild(el("p", "type-line", d.type.line));
     if (d.badges && d.badges.length) {
-      var alsoRow = el("div", "also"); alsoRow.appendChild(el("span", "also-h", L.also));
+      var alsoRow = el("div", "also"); alsoRow.appendChild(el("span", "also-h", d.type && d.type.name ? L.also : L.earned));
       d.badges.slice(0, 4).forEach(function (b) { alsoRow.appendChild(chip(b, "chip")); });
       hero.appendChild(alsoRow);
     }
@@ -604,7 +604,7 @@
     card.appendChild(ss);
     card.appendChild(editable(el("div", "c-thanks", sh.thanks || "")));
     var chips = el("div", "c-chips");
-    if (also.length) chips.appendChild(editable(el("span", "c-also", L.also)));
+    if (also.length) chips.appendChild(editable(el("span", "c-also", d.type && d.type.name ? L.also : L.earned)));
     also.forEach(function (b) { chips.appendChild(chip(b, "c-chip")); });
     card.appendChild(chips);
     var foot = el("div", "c-foot"), footL = el("div", "c-foot-l");
@@ -663,7 +663,7 @@
     var contrast = el("p", "contrast"); contrast.setAttribute("aria-live", "polite"); fStyle.appendChild(contrast);
 
     var fIcon = fs(L.icon), isel = el("select"); isel.setAttribute("aria-label", L.icon);
-    Object.keys(ICONS).forEach(function (k) { var o = el("option", null, k); o.value = k; isel.appendChild(o); });
+    Object.keys(ICONS).forEach(function (k) { var o = el("option", null, k.charAt(0).toUpperCase() + k.slice(1)); o.value = k; isel.appendChild(o); });
     isel.onchange = function () { st.icon = isel.value; apply(); };
     fIcon.appendChild(isel);
 
@@ -728,7 +728,7 @@
       Array.prototype.forEach.call(sw.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.k === st.preset)); });
       var worst = Math.min(ratio(rgb(t.ground), rgb(c[0])), worstOn(t.fill, c[1]), worstOn(t.band, c[2]), worstOn(t.alt, c[3]));
       contrast.textContent = (worst >= 4.5 ? L.contrastOk : L.contrastBad).replace("{r}", (Math.floor(worst * 10) / 10).toFixed(1));
-      contrast.className = "contrast" + (worst >= 4.5 ? "" : " bad");
+      contrast.className = "contrast" + (worst >= 4.5 ? "" : " bad"); contrast.hidden = worst >= 4.5;
       refit();
       save();
     }
